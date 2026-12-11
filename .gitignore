@@ -1,0 +1,41 @@
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# Python Virtual Environments & Bytecode
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+
+# Test & Tooling Caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Offline Raw Crawl Artifacts (reproducible via python -m ingest.run_pipeline)
+data/raw/*
+!data/raw/.gitkeep
+
+# Snapshot Retention Policy:
+# Timestamped historical snapshots (for local rollback) and staging dirs are ignored,
+# while data/snapshot/current/ is tracked for zero-setup review via `uvicorn app.main:app`
+# (and remains fully reproducible via `python -m ingest.run_pipeline`).
+data/snapshot/[0-9]*/
+data/snapshot/_staging*/
+data/snapshot/CURRENT_SNAPSHOT
+
+# Local Logs & OS / Editor Artifacts
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

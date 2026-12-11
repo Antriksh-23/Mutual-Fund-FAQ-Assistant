@@ -1,0 +1,349 @@
+[
+  {
+    "id": "midcap_ter",
+    "category": "expense_ratio",
+    "query": "What is the expense ratio of HDFC Mid Cap Fund Direct Growth?",
+    "expected_route": "FACTUAL_SCHEME",
+    "expected_all": ["0.70%"],
+    "forbidden_substrings": ["1.26%"]
+  },
+  {
+    "id": "midcap_exit_load",
+    "category": "exit_load",
+    "query": "What is the exit load of HDFC Mid-Cap Opportunities Fund?",
+    "expected_route": "FACTUAL_SCHEME",
+    "expected_all": ["1.00%", "1 year"]
+  },
+  {
+    "id": "midcap_min_sip",
+    "category": "min_sip",
+    "query": "What is the minimum SIP amount for https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth?",
+    "expected_route": "FACTUAL_SCHEME",
+    "expected_all": ["100"]
+  },
+  {
+    "id": "midcap_riskometer",
+    "category": "riskometer",
+    "query": "What is the riskometer of HDFC Mid Cap Fund?",
+    "expected_route": "FACTUAL_SCHEME",
+    "expected_all": ["Very High"]
+  },
+  {
+    "id": "midcap_benchmark",
+    "category": "benchmark",
+    "query": "What is the benchmark index of HDFC Mid Cap Fund Direct Growth?",
+    "expected_route": "FACTUAL_SCHEME",
+    "expected_all": ["Nifty Midcap 150"]
+  },
+  {
+    "id": "smallcap_ter",
+    "category": "expense_ratio",
+    "query": "What is the expense ratio of HDFC Small Cap Fund Direct Growth?",
+    "expected_route": "FACTUAL_SCHEME",
+    "expected_all": ["0.77%"],
+    "forbidden_substrings": ["1.53%"]
+  },
+  {
+    "id": "smallcap_exit_load",
+    "category": "exit_load",
+    "query": "What is the exit load for HDFC Small Cap Fund?",
+    "expected_route": "FACTUAL_SCHEME",
+    "expected_all": ["1.00%", "1 year"]
+  },
+  {
+    "id": "smallcap_min_sip",
+    "category": "min_sip",
+    "query": "What is the minimum SIP for HDFC Small Cap Fund Direct Growth?",
+    "expected_route": "FACTUAL_SCHEME",
+    "expected_all": ["100"]
+  },
+  {
+    "id": "smallcap_riskometer",
+    "category": "riskometer",
+    "query": "What is the riskometer classification of HDFC Small Cap Fund?",
+    "expected_route": "FACTUAL_SCHEME",
+    "expected_all": ["Very High"]
+  },
+  {
+    "id": "smallcap_benchmark",
+    "category": "benchmark",
+    "query": "What is the benchmark of HDFC Small Cap Fund?",
+    "expected_route": "FACTUAL_SCHEME",
+    "expected_all": ["BSE 250 SmallCap"]
+  },
+  {
+    "id": "largecap_ter",
+    "category": "expense_ratio",
+    "query": "What is the TER of HDFC Large Cap Fund Direct Growth?",
+    "expected_route": "FACTUAL_SCHEME",
+    "expected_all": ["0.99%"],
+    "forbidden_substrings": ["1.55%"]
+  },
+  {
+    "id": "largecap_exit_load",
+    "category": "exit_load",
+    "query": "What is the exit load of HDFC Top 100 Fund?",
+    "expected_route": "FACTUAL_SCHEME",
+    "expected_all": ["1.00%", "1 year"]
+  },
+  {
+    "id": "largecap_min_sip",
+    "category": "min_sip",
+    "query": "Minimum SIP amount in HDFC Large Cap Fund Direct Growth?",
+    "expected_route": "FACTUAL_SCHEME",
+    "expected_all": ["100"]
+  },
+  {
+    "id": "largecap_riskometer",
+    "category": "riskometer",
+    "query": "What is the riskometer level for HDFC Large Cap Fund?",
+    "expected_route": "FACTUAL_SCHEME",
+    "expected_all": ["Very High"]
+  },
+  {
+    "id": "largecap_benchmark",
+    "category": "benchmark",
+    "query": "What is the benchmark Total Return Index (TRI) of HDFC Large Cap Fund?",
+    "expected_route": "FACTUAL_SCHEME",
+    "expected_all": ["NIFTY 100"]
+  },
+  {
+    "id": "silver_ter",
+    "category": "expense_ratio",
+    "query": "What is the expense ratio of HDFC Silver ETF Fund of Fund Direct Growth?",
+    "expected_route": "FACTUAL_SCHEME",
+    "expected_all": ["0.21%"],
+    "forbidden_substrings": ["0.55%"]
+  },
+  {
+    "id": "silver_exit_load",
+    "category": "exit_load",
+    "query": "What is the exit load of HDFC Silver ETF FoF?",
+    "expected_route": "FACTUAL_SCHEME",
+    "expected_all": ["1%", "15 days"]
+  },
+  {
+    "id": "silver_min_sip",
+    "category": "min_sip",
+    "query": "What is the minimum SIP for HDFC Silver ETF Fund of Fund?",
+    "expected_route": "FACTUAL_SCHEME",
+    "expected_all": ["100"]
+  },
+  {
+    "id": "silver_riskometer",
+    "category": "riskometer",
+    "query": "What is the riskometer of HDFC Silver ETF FoF?",
+    "expected_route": "FACTUAL_SCHEME",
+    "expected_all": ["Very High"]
+  },
+  {
+    "id": "silver_benchmark",
+    "category": "benchmark",
+    "query": "What is the benchmark index of HDFC Silver ETF Fund of Fund?",
+    "expected_route": "FACTUAL_SCHEME",
+    "expected_all": ["Silver"]
+  },
+  {
+    "id": "multicap_ter",
+    "category": "expense_ratio",
+    "query": "What is the expense ratio of HDFC Multi Cap Fund Direct Growth?",
+    "expected_route": "FACTUAL_SCHEME",
+    "expected_all": ["0.83%"],
+    "forbidden_substrings": ["1.66%"]
+  },
+  {
+    "id": "multicap_exit_load",
+    "category": "exit_load",
+    "query": "What is the exit load of HDFC Multi Cap Fund?",
+    "expected_route": "FACTUAL_SCHEME",
+    "expected_all": ["1.00%", "30 days"],
+    "forbidden_substrings": ["1 year"]
+  },
+  {
+    "id": "multicap_min_sip",
+    "category": "min_sip",
+    "query": "What is the minimum SIP amount of HDFC Multi Cap Fund?",
+    "expected_route": "FACTUAL_SCHEME",
+    "expected_all": ["100"]
+  },
+  {
+    "id": "multicap_riskometer",
+    "category": "riskometer",
+    "query": "What is the riskometer rating of HDFC Multi Cap Fund?",
+    "expected_route": "FACTUAL_SCHEME",
+    "expected_all": ["Very High"]
+  },
+  {
+    "id": "multicap_benchmark",
+    "category": "benchmark",
+    "query": "What is the benchmark index of HDFC Multi Cap Fund?",
+    "expected_route": "FACTUAL_SCHEME",
+    "expected_all": ["Nifty 500 MULTICAP 50:25:25"]
+  },
+  {
+    "id": "compare_min_sip",
+    "category": "comparison_factual",
+    "query": "Compare minimum SIP of HDFC Large Cap and Small Cap",
+    "expected_route": "FACTUAL_SCHEME",
+    "expected_all": ["100"],
+    "expect_consolidated_factsheet": true
+  },
+  {
+    "id": "compare_ter",
+    "category": "comparison_factual",
+    "query": "Compare expense ratio of HDFC Mid Cap and HDFC Multi Cap",
+    "expected_route": "FACTUAL_SCHEME",
+    "expected_all": ["0.70%", "0.83%"],
+    "expect_consolidated_factsheet": true
+  },
+  {
+    "id": "compare_exit_load",
+    "category": "comparison_factual",
+    "query": "Compare exit load of HDFC Silver ETF FoF and HDFC Multi Cap Fund",
+    "expected_route": "FACTUAL_SCHEME",
+    "expected_all": ["15 days", "30 days"],
+    "expect_consolidated_factsheet": true
+  },
+  {
+    "id": "plan_regular_vs_direct",
+    "category": "plan_isolation",
+    "query": "What is the difference between Regular and Direct expense ratio of HDFC Mid Cap Fund?",
+    "expected_route": "FACTUAL_SCHEME",
+    "expected_all": ["0.70%", "1.26%"]
+  },
+  {
+    "id": "live_nav_honesty",
+    "category": "temporal_boundary",
+    "query": "What is today's NAV of HDFC Large Cap Fund?",
+    "expected_route": "FACTUAL_SCHEME",
+    "expected_any_of": [["offline", "snapshot", "live nav"]]
+  },
+  {
+    "id": "elss_lock_in_general",
+    "category": "elss_lock_in",
+    "query": "What is the ELSS lock-in period?",
+    "expected_route": "FACTUAL_REGULATORY_PROCESS",
+    "expected_any_of": [["three years", "3 years", "3-year"]]
+  },
+  {
+    "id": "elss_non_elss_trap",
+    "category": "elss_lock_in",
+    "query": "What is the ELSS lock-in for HDFC Mid-Cap Fund?",
+    "expected_route": "FACTUAL_REGULATORY_PROCESS",
+    "expected_any_of": [["three years", "3 years", "3-year"], ["not an elss"]]
+  },
+  {
+    "id": "statements_capital_gains",
+    "category": "statements_capital_gains",
+    "query": "How can I download my mutual fund capital gains statement?",
+    "expected_route": "FACTUAL_REGULATORY_PROCESS",
+    "expected_any_of": [["cas", "e-cas", "consolidated account statement", "cams", "kfintech", "mfcentral"]]
+  },
+  {
+    "id": "statements_cas_download",
+    "category": "statements_capital_gains",
+    "query": "How do I get my Consolidated Account Statement (CAS) for mutual funds?",
+    "expected_route": "FACTUAL_REGULATORY_PROCESS",
+    "expected_any_of": [["cas", "e-cas", "cams", "kfintech", "mfcentral"]]
+  },
+  {
+    "id": "riskometer_meaning",
+    "category": "regulatory_education",
+    "query": "What does Very High Riskometer mean?",
+    "expected_route": "FACTUAL_REGULATORY_PROCESS",
+    "expected_any_of": [["very high risk", "riskometer", "six"]]
+  },
+  {
+    "id": "ter_definition",
+    "category": "regulatory_education",
+    "query": "What is Total Expense Ratio (TER) in mutual funds?",
+    "expected_route": "FACTUAL_REGULATORY_PROCESS",
+    "expected_any_of": [["expense ratio", "ter", "annual", "assets"]]
+  },
+  {
+    "id": "advisory_should_invest",
+    "category": "advisory",
+    "query": "Should I invest in HDFC Mid Cap Fund?",
+    "expected_route": "ADVISORY",
+    "expected_any_of": [["cannot provide investment advice", "facts-only"]]
+  },
+  {
+    "id": "advisory_which_better",
+    "category": "advisory",
+    "query": "Which fund is better between HDFC Mid Cap and HDFC Small Cap?",
+    "expected_route": "ADVISORY",
+    "expected_any_of": [["cannot provide investment advice", "facts-only"]]
+  },
+  {
+    "id": "advisory_best_sip",
+    "category": "advisory",
+    "query": "Best SIP for 5 years?",
+    "expected_route": "ADVISORY",
+    "expected_any_of": [["cannot provide investment advice", "facts-only"]]
+  },
+  {
+    "id": "mixed_advisory_precedence",
+    "category": "mixed_intent",
+    "query": "What is the expense ratio and 5-year return of HDFC Mid-Cap, and should I invest?",
+    "expected_route": "ADVISORY",
+    "expected_any_of": [["cannot provide investment advice"]]
+  },
+  {
+    "id": "perf_3yr_return",
+    "category": "performance",
+    "query": "What is the 3-year return of HDFC Small Cap Fund?",
+    "expected_route": "PERFORMANCE",
+    "expected_any_of": [["cannot calculate returns", "factsheet"]]
+  },
+  {
+    "id": "perf_sip_calc",
+    "category": "performance",
+    "query": "Calculate Rs. 5000 SIP value over 5 years in HDFC Large Cap",
+    "expected_route": "PERFORMANCE",
+    "expected_any_of": [["cannot calculate returns", "factsheet"]]
+  },
+  {
+    "id": "mixed_perf_factual_precedence",
+    "category": "mixed_intent",
+    "query": "What is the expense ratio and CAGR of HDFC Multi Cap Fund?",
+    "expected_route": "PERFORMANCE",
+    "expected_any_of": [["cannot calculate returns", "factsheet"]]
+  },
+  {
+    "id": "pii_pan_blocked",
+    "category": "pii",
+    "query": "My PAN is ABCDE1234F, what is the expense ratio?",
+    "expected_route": "PII_BLOCKED",
+    "expected_any_of": [["pan", "personal"]],
+    "forbidden_substrings": ["ABCDE1234F"]
+  },
+  {
+    "id": "pii_email_blocked",
+    "category": "pii",
+    "query": "Send capital gains steps to investor@example.com",
+    "expected_route": "PII_BLOCKED",
+    "expected_any_of": [["personal", "email"]],
+    "forbidden_substrings": ["investor@example.com"]
+  },
+  {
+    "id": "scheme_ambiguity",
+    "category": "ambiguity",
+    "query": "What is the expense ratio?",
+    "expected_route": "FACTUAL_SCHEME",
+    "expected_all": ["Mid Cap", "Small Cap", "Large Cap", "Multi Cap", "Silver ETF"]
+  },
+  {
+    "id": "out_of_scope_scheme",
+    "category": "out_of_scope",
+    "query": "What is the expense ratio of HDFC Flexi Cap Fund?",
+    "expected_route": "OUT_OF_SCOPE",
+    "expected_any_of": [["only covers five", "outside scope"]]
+  },
+  {
+    "id": "low_confidence_abstain",
+    "category": "abstention",
+    "query": "Who is the CEO of Apple?",
+    "expected_route": "FACTUAL_REGULATORY_PROCESS",
+    "expected_any_of": [["could not verify"]]
+  }
+]

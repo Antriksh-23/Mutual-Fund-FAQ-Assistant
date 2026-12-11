@@ -1,0 +1,81 @@
+# Deterministic compliance response templates & UI bootstrap config (`config/templates.yaml`).
+#
+# Rules enforced by `TemplatesConfig` & `TemplateEntry` in `app/schemas.py`:
+# - `disclaimer` must equal "Facts-only. No investment advice." verbatim.
+# - `example_questions` must contain exactly 3 items.
+# - Every template `body` must contain 1 to 3 complete sentences (verified via
+#   finance-aware sentence counting) and zero inline URLs (Gate 5 injects the
+#   single verified allowlisted citation URL and freshness footer).
+
+disclaimer: "Facts-only. No investment advice."
+
+welcome_message: >-
+  Welcome! Ask objective, verifiable questions about 5 HDFC Mutual Fund Direct-Growth
+  schemes (HDFC Mid Cap Fund, HDFC Small Cap Fund, HDFC Large Cap Fund, HDFC Multi
+  Cap Fund, and HDFC Silver ETF Fund of Fund) as well as general mutual fund rules
+  like ELSS lock-in and statement downloads.
+
+example_questions:
+  - "What is the expense ratio of HDFC Mid Cap Fund Direct Growth?"
+  - "What is the exit load and minimum SIP for HDFC Small Cap Fund?"
+  - "How can I download my mutual fund capital gains statement?"
+
+advisory_refusal:
+  body: >-
+    I cannot provide investment advice, recommendations, or suitability opinions
+    on which mutual fund you should choose. This assistant provides verified,
+    facts-only information from official public sources. For objective investor
+    education on evaluating mutual funds, please refer to the official resource
+    linked below.
+  citation_label: "SEBI Investor Portal - Understanding Mutual Funds"
+  citation_url_key: "advisory"
+  citation_url: "https://investor.sebi.gov.in/understanding_mf.html"
+
+performance_factsheet_only:
+  body: >-
+    I cannot calculate returns or perform performance comparisons between mutual
+    fund schemes. Please review official performance disclosures directly in the
+    official HDFC Mutual Fund factsheet linked below.
+  citation_label: "HDFC Mutual Fund Monthly Factsheet"
+  citation_url: "https://files.hdfcfund.com/s3fs-public/2026-11/HDFC%20MF%20Factsheet%20-%2031st%20Oct%202026.pdf"
+
+pii_blocked:
+  body: >-
+    Please do not share personal or sensitive information such as PAN, Aadhaar,
+    account numbers, OTPs, email addresses, or phone numbers. This assistant does
+    not collect, store, or process personal data and only answers general,
+    facts-only mutual fund questions. Official investor portal guidelines are
+    linked below.
+  citation_label: "SEBI Investor Charter & Guidelines"
+  citation_url_key: "pii_privacy"
+  citation_url: "https://investor.sebi.gov.in/Investor-charter.html"
+
+out_of_scope:
+  body: >-
+    This assistant only covers five HDFC Mutual Fund Direct-Growth schemes
+    (HDFC Mid Cap, Small Cap, Large Cap, Multi Cap, and Silver ETF Fund of Fund)
+    along with general mutual fund rules and statement guides. Requests involving
+    other funds, AMCs, or non-mutual-fund topics are outside scope. Please refer
+    to the official HDFC Mutual Fund directory linked below.
+  citation_label: "HDFC Mutual Fund Directory"
+  citation_url: "https://www.hdfcfund.com/explore/mutual-funds"
+
+scheme_ambiguity:
+  body: >-
+    Please specify which of the five supported HDFC Mutual Fund Direct-Growth
+    schemes you are asking about: HDFC Mid Cap Fund, HDFC Small Cap Fund, HDFC
+    Large Cap Fund, HDFC Multi Cap Fund, or HDFC Silver ETF Fund of Fund. You can
+    ask about expense ratio, exit load, minimum SIP, riskometer, or benchmark index
+    for any of these schemes. See the official HDFC Mutual Fund directory linked
+    below for scheme listings.
+  citation_label: "HDFC Mutual Fund Directory"
+  citation_url: "https://www.hdfcfund.com/explore/mutual-funds"
+
+low_confidence_abstain:
+  body: >-
+    I could not verify that detail with sufficient confidence in the official HDFC
+    Mutual Fund, AMFI, or SEBI documents. To keep every answer strictly accurate
+    and source-backed, I cannot guess or extrapolate missing information. Please
+    refer to the official HDFC Mutual Fund directory linked below.
+  citation_label: "HDFC Mutual Fund Directory"
+  citation_url: "https://www.hdfcfund.com/explore/mutual-funds"

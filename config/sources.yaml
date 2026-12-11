@@ -1,0 +1,222 @@
+# Domain governance & 3-pillar source registry (`config/sources.yaml`).
+#
+# Governance rules:
+# - Only official AMC (hdfcfund.com), AMFI (amfiindia.com), and SEBI (sebi.gov.in)
+#   domains are permitted in allowlisted corpus ingestion and emitted citations.
+# - Third-party aggregators and financial blogs in `denylist_domains` are strictly
+#   forbidden from crawling, indexing, and citation emission.
+# - Pillar 1 (`scheme_doc`) per-scheme URLs live in `config/schemes.yaml`.
+# - Pillar 2 (`regulatory_amfi_sebi`) and Pillar 3 (`service_guide`) URLs below
+#   are verified HTTP-200 official HTML/PDF resources.
+
+allowlist_domains:
+  - hdfcfund.com
+  - "*.hdfcfund.com"
+  - amfiindia.com
+  - "*.amfiindia.com"
+  - sebi.gov.in
+  - "*.sebi.gov.in"
+
+denylist_domains:
+  - groww.in
+  - valueresearchonline.com
+  - moneycontrol.com
+  - etmoney.com
+  - kuvera.in
+  - coin.zerodha.com
+  - "morningstar.*"
+
+# Official fallback & refusal target URLs
+consolidated_factsheet_url: https://files.hdfcfund.com/s3fs-public/2026-11/HDFC%20MF%20Factsheet%20-%2031st%20Oct%202026.pdf
+hdfc_schemes_directory_url: https://www.hdfcfund.com/explore/mutual-funds
+
+educational_urls:
+  advisory: https://investor.sebi.gov.in/understanding_mf.html
+  pii_privacy: https://investor.sebi.gov.in/Investor-charter.html
+  amfi_categorization: https://www.amfiindia.com/investor/knowledge-center-info?zoneName=CategorizationOfMutualFundSchemes
+  sebi_account_security: https://investor.sebi.gov.in/secure_ur_inv_account.html
+
+# ---------------------------------------------------------------------------
+# Pillar 2: Regulatory & Investor Education Corpus (AMFI & SEBI)
+# ---------------------------------------------------------------------------
+regulatory_sources:
+  - id: sebi_elss_guide
+    title: SEBI Investor Guide to ELSS (Equity-Linked Savings Scheme)
+    url: https://investor.sebi.gov.in/elss.html
+    corpus_pillar: regulatory_amfi_sebi
+    source_type: sebi_circular
+    topic_tags:
+      - elss_lock_in
+      - investor_education
+    fallback_as_of_date: "2026-02-19"
+
+  - id: amfi_scheme_categorization
+    title: AMFI Knowledge Center - Categorization of Mutual Fund Schemes & ELSS
+    url: https://www.amfiindia.com/investor/knowledge-center-info?zoneName=CategorizationOfMutualFundSchemes
+    corpus_pillar: regulatory_amfi_sebi
+    source_type: amfi_guide
+    topic_tags:
+      - elss_lock_in
+      - investor_education
+    fallback_as_of_date: "2025-12-31"
+
+  - id: sebi_riskometer_circular
+    title: "SEBI Circular on Product Labeling in Mutual Fund Schemes - Risk-o-meter (SEBI/HO/IMD/DF3/CIR/P/2020/197)"
+    url: https://www.sebi.gov.in/sebi_data/attachdocs/oct-2020/1602580413614.pdf
+    corpus_pillar: regulatory_amfi_sebi
+    source_type: sebi_circular
+    topic_tags:
+      - riskometer
+    fallback_as_of_date: "2020-10-05"
+
+  - id: sebi_investor_riskometer_guide
+    title: SEBI Investor Portal - Understanding the Riskometer
+    url: https://investor.sebi.gov.in/riskometer.html
+    corpus_pillar: regulatory_amfi_sebi
+    source_type: sebi_circular
+    topic_tags:
+      - riskometer
+      - investor_education
+    fallback_as_of_date: "2026-02-19"
+
+  - id: sebi_categorization_circular_2026
+    title: "SEBI Circular on Categorization and Rationalization of Mutual Fund Schemes (HO/24/13/15(2)2026-IMD-RAC4/I/5764/2026)"
+    url: https://www.sebi.gov.in/sebi_data/attachdocs/feb-2026/1772079826878.pdf
+    corpus_pillar: regulatory_amfi_sebi
+    source_type: sebi_circular
+    topic_tags:
+      - riskometer
+      - benchmark
+      - investor_education
+    fallback_as_of_date: "2026-02-26"
+
+  - id: amfi_expense_ratio
+    title: AMFI Knowledge Center - Total Expense Ratio (TER)
+    url: https://www.amfiindia.com/investor/knowledge-center-info?zoneName=expenseRatio
+    corpus_pillar: regulatory_amfi_sebi
+    source_type: amfi_guide
+    topic_tags:
+      - expense_ratio
+    fallback_as_of_date: "2025-12-31"
+
+  - id: amfi_direct_plan
+    title: AMFI Knowledge Center - Direct Plan vs Regular Plan
+    url: https://www.amfiindia.com/investor/knowledge-center-info?zoneName=DirectPlan
+    corpus_pillar: regulatory_amfi_sebi
+    source_type: amfi_guide
+    topic_tags:
+      - expense_ratio
+      - investor_education
+    fallback_as_of_date: "2025-12-31"
+
+  - id: sebi_investor_direct_regular
+    title: SEBI Investor Portal - Regular and Direct Mutual Funds
+    url: https://investor.sebi.gov.in/regular_and_direct_mutual_funds.html
+    corpus_pillar: regulatory_amfi_sebi
+    source_type: sebi_circular
+    topic_tags:
+      - expense_ratio
+      - investor_education
+    fallback_as_of_date: "2026-02-19"
+
+  - id: sebi_investor_exit_load
+    title: SEBI Investor Portal - Exit Load
+    url: https://investor.sebi.gov.in/exit_load.html
+    corpus_pillar: regulatory_amfi_sebi
+    source_type: sebi_circular
+    topic_tags:
+      - exit_load
+    fallback_as_of_date: "2026-02-19"
+
+  - id: sebi_mf_investor_faqs
+    title: SEBI FAQs for Mutual Fund Investors
+    url: https://www.sebi.gov.in/sebi_data/faqfiles/sep-2024/1727242783639.pdf
+    corpus_pillar: regulatory_amfi_sebi
+    source_type: sebi_circular
+    topic_tags:
+      - expense_ratio
+      - exit_load
+      - elss_lock_in
+      - riskometer
+      - statements_capital_gains
+      - investor_education
+    fallback_as_of_date: "2024-08-31"
+
+  - id: amfi_risk_in_mutual_funds
+    title: AMFI Knowledge Center - Risks in Mutual Funds
+    url: https://www.amfiindia.com/investor/knowledge-center-info?zoneName=riskInMutualFunds
+    corpus_pillar: regulatory_amfi_sebi
+    source_type: amfi_guide
+    topic_tags:
+      - riskometer
+      - investor_education
+    fallback_as_of_date: "2025-12-31"
+
+  - id: sebi_understanding_mf
+    title: SEBI Investor Portal - Understanding Mutual Funds
+    url: https://investor.sebi.gov.in/understanding_mf.html
+    corpus_pillar: regulatory_amfi_sebi
+    source_type: sebi_circular
+    topic_tags:
+      - investor_education
+    fallback_as_of_date: "2026-02-19"
+
+  - id: sebi_investor_charter
+    title: SEBI Investor Charter
+    url: https://investor.sebi.gov.in/Investor-charter.html
+    corpus_pillar: regulatory_amfi_sebi
+    source_type: sebi_circular
+    topic_tags:
+      - investor_education
+    fallback_as_of_date: "2026-02-19"
+
+# ---------------------------------------------------------------------------
+# Pillar 3: Investor Service & Operational Guides (HDFC AMC, AMFI & SEBI)
+# ---------------------------------------------------------------------------
+service_guide_sources:
+  - id: amfi_download_cas
+    title: AMFI Download Consolidated Account Statement (e-CAS & MFCentral) Guide
+    url: https://www.amfiindia.com/online-center/download-cas
+    corpus_pillar: service_guide
+    source_type: amfi_guide
+    topic_tags:
+      - statements_capital_gains
+    fallback_as_of_date: "2025-12-31"
+
+  - id: amfi_consolidated_account_statement
+    title: AMFI Investor Corner - Consolidated Account Statement (CAS)
+    url: https://www.amfiindia.com/investor/become-mf-distributor?zoneName=consolidatedAcct
+    corpus_pillar: service_guide
+    source_type: amfi_guide
+    topic_tags:
+      - statements_capital_gains
+    fallback_as_of_date: "2025-12-31"
+
+  - id: sebi_consolidated_account_statement
+    title: SEBI Investor Portal - Consolidated Account Statement (CAS)
+    url: https://investor.sebi.gov.in/consolidated_account_statement.html
+    corpus_pillar: service_guide
+    source_type: sebi_circular
+    topic_tags:
+      - statements_capital_gains
+    fallback_as_of_date: "2026-02-19"
+
+  - id: hdfc_sai_investor_services
+    title: HDFC Mutual Fund Statement of Additional Information (SAI) - eServices, Statements & MFCentral
+    url: https://files.hdfcfund.com/s3fs-public/2026-08/SAI%20with%20updated%20Addendum%20dated%20August%2025%2C%202026.pdf
+    corpus_pillar: service_guide
+    source_type: service_faq
+    topic_tags:
+      - statements_capital_gains
+      - investor_education
+    fallback_as_of_date: "2026-08-25"
+
+  - id: hdfc_investor_charter
+    title: HDFC Mutual Fund Investor Charter - Service Timelines & CAS Disclosures
+    url: https://files.hdfcfund.com/s3fs-public/2025-06/Investor%20Charter%20-%20MF.pdf
+    corpus_pillar: service_guide
+    source_type: service_faq
+    topic_tags:
+      - statements_capital_gains
+      - investor_education
+    fallback_as_of_date: "2025-05-31"

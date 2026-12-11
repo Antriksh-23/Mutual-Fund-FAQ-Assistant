@@ -1,0 +1,30 @@
+# Core API & Server
+fastapi==0.167.0
+uvicorn[standard]==0.56.0
+
+# Typed Schemas & Settings
+pydantic==2.14.4
+pydantic-settings==2.16.4
+PyYAML==6.0.4
+
+# HTTP Client
+httpx==0.29.0
+
+# Document Parsing (PDF & HTML)
+PyMuPDF==1.28.2
+pdfplumber==0.11.11
+beautifulsoup4==4.15.0
+trafilatura==2.4.0
+
+# Hybrid Retrieval & Local Embeddings
+chromadb==1.5.9
+rank-bm25==0.2.2
+sentence-transformers==5.7.0
+
+# Provider-Agnostic LLM SDKs
+google-genai==1.75.0
+openai==2.54.0
+ollama==0.6.5
+
+# Testing
+pytest==9.2.0

@@ -1,0 +1,349 @@
+{
+  "snapshot_id": "20261211T105423Z",
+  "snapshot_date": "2026-11-25",
+  "schemes": {
+    "hdfc_mid_cap_direct_growth": {
+      "scheme_id": "hdfc_mid_cap_direct_growth",
+      "canonical_name": "HDFC Mid Cap Fund - Direct Plan - Growth",
+      "aliases": [
+        "hdfc-mid-cap-fund-direct-growth",
+        "hdfc-mid-cap-fund",
+        "hdfc mid cap fund - direct plan - growth",
+        "hdfc mid cap fund - direct plan - growth option",
+        "hdfc mid cap fund direct plan growth",
+        "hdfc mid cap fund direct growth",
+        "hdfc mid-cap fund direct growth",
+        "hdfc midcap fund direct growth",
+        "hdfc mid cap fund",
+        "hdfc mid-cap fund",
+        "hdfc midcap fund",
+        "hdfc mid cap",
+        "hdfc mid-cap",
+        "hdfc midcap",
+        "hdfc mid-cap opportunities fund - direct plan - growth",
+        "hdfc mid-cap opportunities fund direct growth",
+        "hdfc mid-cap opportunities fund",
+        "hdfc mid cap opportunities fund",
+        "hdfc mid-cap opportunities",
+        "hdfc mid cap opportunities"
+      ],
+      "groww_reference_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
+      "category": "Mid Cap Fund",
+      "is_elss": false,
+      "official_urls": {
+        "scheme_page": "https://www.hdfcfund.com/explore/mutual-funds/hdfc-mid-cap-fund/direct",
+        "factsheet_pdf": "https://files.hdfcfund.com/s3fs-public/2026-11/HDFC%20MF%20Factsheet%20-%2031st%20Oct%202026.pdf",
+        "sid_pdf": "https://files.hdfcfund.com/s3fs-public/SID/2026-11/SID_HDFC%20Mid%20Cap%20Fund%20dated%20November%2025%2C%202026.pdf",
+        "kim_pdf": "https://files.hdfcfund.com/s3fs-public/KIM/2026-11/KIM_HDFC%20Mid%20Cap%20Fund%20dated%20November%2025%2C%202026.pdf"
+      },
+      "attributes": {
+        "expense_ratio_direct": {
+          "value": "0.70%",
+          "note": "Direct Plan TER; Regular Plan TER is 1.26%.",
+          "source_url": "https://files.hdfcfund.com/s3fs-public/2026-11/HDFC%20MF%20Factsheet%20-%2031st%20Oct%202026.pdf",
+          "source_doc_title": "HDFC Mutual Fund Monthly Factsheet",
+          "source_as_of_date": "2026-10-31"
+        },
+        "exit_load": {
+          "value": "1.00% if Units are redeemed or switched out within 1 year from the date of allotment; No Exit Load is payable after 1 year from the date of allotment.",
+          "note": "No Entry Load is charged. No Exit Load applies to intra-scheme Plan/Option switches.",
+          "source_url": "https://files.hdfcfund.com/s3fs-public/KIM/2026-11/KIM_HDFC%20Mid%20Cap%20Fund%20dated%20November%2025%2C%202026.pdf",
+          "source_doc_title": "KIM - HDFC Mid Cap Fund - Direct Plan - Growth",
+          "source_as_of_date": "2026-11-25"
+        },
+        "min_sip_amount": {
+          "value": "Rs. 100 (Daily, Weekly & Monthly SIP; Rs. 100 and any amount thereafter)",
+          "note": "HDFC SAI specifies Rs. 100 minimum per installment (minimum 6 installments, in multiples of Rs. 1/- thereafter) for Daily, Weekly, and Monthly SIP; Quarterly SIP starts at Rs. 1,500 (min 4 installments).",
+          "source_url": "https://files.hdfcfund.com/s3fs-public/2026-11/HDFC%20MF%20Factsheet%20-%2031st%20Oct%202026.pdf",
+          "source_doc_title": "HDFC Mutual Fund Monthly Factsheet",
+          "source_as_of_date": "2026-10-31"
+        },
+        "riskometer": {
+          "value": "Very High Risk",
+          "note": "Direct Plan Riskometer classification ('Very High') as on 2026-10-31 under SEBI's 6-level Riskometer scale.",
+          "source_url": "https://files.hdfcfund.com/s3fs-public/2026-11/HDFC%20MF%20Factsheet%20-%2031st%20Oct%202026.pdf",
+          "source_doc_title": "HDFC Mutual Fund Monthly Factsheet",
+          "source_as_of_date": "2026-10-31"
+        },
+        "benchmark_index": {
+          "value": "Nifty Midcap 150 (TRI)",
+          "note": "Total Return Index (TRI) Tier I benchmark as disclosed in SID Part I.",
+          "source_url": "https://files.hdfcfund.com/s3fs-public/SID/2026-11/SID_HDFC%20Mid%20Cap%20Fund%20dated%20November%2025%2C%202026.pdf",
+          "source_doc_title": "SID - HDFC Mid Cap Fund - Direct Plan - Growth",
+          "source_as_of_date": "2026-11-25"
+        }
+      }
+    },
+    "hdfc_small_cap_direct_growth": {
+      "scheme_id": "hdfc_small_cap_direct_growth",
+      "canonical_name": "HDFC Small Cap Fund - Direct Plan - Growth",
+      "aliases": [
+        "hdfc-small-cap-fund-direct-growth",
+        "hdfc-small-cap-fund",
+        "hdfc small cap fund - direct plan - growth",
+        "hdfc small cap fund - direct plan - growth option",
+        "hdfc small cap fund direct plan growth",
+        "hdfc small cap fund direct growth",
+        "hdfc small-cap fund direct growth",
+        "hdfc smallcap fund direct growth",
+        "hdfc small cap fund",
+        "hdfc small-cap fund",
+        "hdfc smallcap fund",
+        "hdfc small cap",
+        "hdfc small-cap",
+        "hdfc smallcap"
+      ],
+      "groww_reference_url": "https://groww.in/mutual-funds/hdfc-small-cap-fund-direct-growth",
+      "category": "Small Cap Fund",
+      "is_elss": false,
+      "official_urls": {
+        "scheme_page": "https://www.hdfcfund.com/explore/mutual-funds/hdfc-small-cap-fund/direct",
+        "factsheet_pdf": "https://files.hdfcfund.com/s3fs-public/2026-11/HDFC%20MF%20Factsheet%20-%2031st%20Oct%202026.pdf",
+        "sid_pdf": "https://files.hdfcfund.com/s3fs-public/SID/2026-11/SID_HDFC%20Small%20Cap%20Fund%20dated%20November%2025%2C%202026.pdf",
+        "kim_pdf": "https://files.hdfcfund.com/s3fs-public/KIM/2026-11/KIM_HDFC%20Small%20Cap%20Fund%20dated%20November%2025%2C%202026.pdf"
+      },
+      "attributes": {
+        "expense_ratio_direct": {
+          "value": "0.77%",
+          "note": "Direct Plan TER; Regular Plan TER is 1.53%.",
+          "source_url": "https://files.hdfcfund.com/s3fs-public/2026-11/HDFC%20MF%20Factsheet%20-%2031st%20Oct%202026.pdf",
+          "source_doc_title": "HDFC Mutual Fund Monthly Factsheet",
+          "source_as_of_date": "2026-10-31"
+        },
+        "exit_load": {
+          "value": "1.00% if Units are redeemed or switched out within 1 year from the date of allotment; No Exit Load is payable after 1 year from the date of allotment.",
+          "note": "No Entry Load is charged. No Exit Load applies to intra-scheme Plan/Option switches.",
+          "source_url": "https://files.hdfcfund.com/s3fs-public/KIM/2026-11/KIM_HDFC%20Small%20Cap%20Fund%20dated%20November%2025%2C%202026.pdf",
+          "source_doc_title": "KIM - HDFC Small Cap Fund - Direct Plan - Growth",
+          "source_as_of_date": "2026-11-25"
+        },
+        "min_sip_amount": {
+          "value": "Rs. 100 (Daily, Weekly & Monthly SIP; Rs. 100 and any amount thereafter)",
+          "note": "HDFC SAI specifies Rs. 100 minimum per installment (minimum 6 installments, in multiples of Rs. 1/- thereafter) for Daily, Weekly, and Monthly SIP; Quarterly SIP starts at Rs. 1,500 (min 4 installments).",
+          "source_url": "https://files.hdfcfund.com/s3fs-public/2026-11/HDFC%20MF%20Factsheet%20-%2031st%20Oct%202026.pdf",
+          "source_doc_title": "HDFC Mutual Fund Monthly Factsheet",
+          "source_as_of_date": "2026-10-31"
+        },
+        "riskometer": {
+          "value": "Very High Risk",
+          "note": "Direct Plan Riskometer classification ('Very High') as on 2026-10-31 under SEBI's 6-level Riskometer scale.",
+          "source_url": "https://files.hdfcfund.com/s3fs-public/2026-11/HDFC%20MF%20Factsheet%20-%2031st%20Oct%202026.pdf",
+          "source_doc_title": "HDFC Mutual Fund Monthly Factsheet",
+          "source_as_of_date": "2026-10-31"
+        },
+        "benchmark_index": {
+          "value": "BSE 250 SmallCap Index (TRI)",
+          "note": "Total Return Index (TRI) Tier I benchmark as disclosed in SID Part I.",
+          "source_url": "https://files.hdfcfund.com/s3fs-public/SID/2026-11/SID_HDFC%20Small%20Cap%20Fund%20dated%20November%2025%2C%202026.pdf",
+          "source_doc_title": "SID - HDFC Small Cap Fund - Direct Plan - Growth",
+          "source_as_of_date": "2026-11-25"
+        }
+      }
+    },
+    "hdfc_large_cap_direct_growth": {
+      "scheme_id": "hdfc_large_cap_direct_growth",
+      "canonical_name": "HDFC Large Cap Fund - Direct Plan - Growth",
+      "aliases": [
+        "hdfc-large-cap-fund-direct-growth",
+        "hdfc-large-cap-fund",
+        "hdfc large cap fund - direct plan - growth",
+        "hdfc large cap fund - direct plan - growth option",
+        "hdfc large cap fund direct plan growth",
+        "hdfc large cap fund direct growth",
+        "hdfc large-cap fund direct growth",
+        "hdfc largecap fund direct growth",
+        "hdfc large cap fund",
+        "hdfc large-cap fund",
+        "hdfc largecap fund",
+        "hdfc large cap",
+        "hdfc large-cap",
+        "hdfc largecap",
+        "hdfc top 100 fund - direct plan - growth",
+        "hdfc top 100 fund direct growth",
+        "hdfc top 100 fund",
+        "hdfc top 100"
+      ],
+      "groww_reference_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
+      "category": "Large Cap Fund",
+      "is_elss": false,
+      "official_urls": {
+        "scheme_page": "https://www.hdfcfund.com/explore/mutual-funds/hdfc-large-cap-fund/direct",
+        "factsheet_pdf": "https://files.hdfcfund.com/s3fs-public/2026-11/HDFC%20MF%20Factsheet%20-%2031st%20Oct%202026.pdf",
+        "sid_pdf": "https://files.hdfcfund.com/s3fs-public/SID/2026-11/SID_HDFC%20Large%20Cap%20Fund%20dated%20November%2025%2C%202026.pdf",
+        "kim_pdf": "https://files.hdfcfund.com/s3fs-public/KIM/2026-11/KIM_HDFC%20Large%20Cap%20Fund%20dated%20November%2025%2C%202026.pdf"
+      },
+      "attributes": {
+        "expense_ratio_direct": {
+          "value": "0.99%",
+          "note": "Direct Plan TER; Regular Plan TER is 1.55%.",
+          "source_url": "https://files.hdfcfund.com/s3fs-public/2026-11/HDFC%20MF%20Factsheet%20-%2031st%20Oct%202026.pdf",
+          "source_doc_title": "HDFC Mutual Fund Monthly Factsheet",
+          "source_as_of_date": "2026-10-31"
+        },
+        "exit_load": {
+          "value": "1.00% if Units are redeemed or switched out within 1 year from the date of allotment; No Exit Load is payable after 1 year from the date of allotment.",
+          "note": "No Entry Load is charged. No Exit Load applies to intra-scheme Plan/Option switches.",
+          "source_url": "https://files.hdfcfund.com/s3fs-public/KIM/2026-11/KIM_HDFC%20Large%20Cap%20Fund%20dated%20November%2025%2C%202026.pdf",
+          "source_doc_title": "KIM - HDFC Large Cap Fund - Direct Plan - Growth",
+          "source_as_of_date": "2026-11-25"
+        },
+        "min_sip_amount": {
+          "value": "Rs. 100 (Daily, Weekly & Monthly SIP; Rs. 100 and any amount thereafter)",
+          "note": "HDFC SAI specifies Rs. 100 minimum per installment (minimum 6 installments, in multiples of Rs. 1/- thereafter) for Daily, Weekly, and Monthly SIP; Quarterly SIP starts at Rs. 1,500 (min 4 installments).",
+          "source_url": "https://files.hdfcfund.com/s3fs-public/2026-11/HDFC%20MF%20Factsheet%20-%2031st%20Oct%202026.pdf",
+          "source_doc_title": "HDFC Mutual Fund Monthly Factsheet",
+          "source_as_of_date": "2026-10-31"
+        },
+        "riskometer": {
+          "value": "Very High Risk",
+          "note": "Direct Plan Riskometer classification ('Very High') as on 2026-10-31 under SEBI's 6-level Riskometer scale.",
+          "source_url": "https://files.hdfcfund.com/s3fs-public/2026-11/HDFC%20MF%20Factsheet%20-%2031st%20Oct%202026.pdf",
+          "source_doc_title": "HDFC Mutual Fund Monthly Factsheet",
+          "source_as_of_date": "2026-10-31"
+        },
+        "benchmark_index": {
+          "value": "NIFTY 100 Total Returns Index (TRI)",
+          "note": "Total Return Index (TRI) Tier I benchmark as disclosed in SID Part I.",
+          "source_url": "https://files.hdfcfund.com/s3fs-public/SID/2026-11/SID_HDFC%20Large%20Cap%20Fund%20dated%20November%2025%2C%202026.pdf",
+          "source_doc_title": "SID - HDFC Large Cap Fund - Direct Plan - Growth",
+          "source_as_of_date": "2026-11-25"
+        }
+      }
+    },
+    "hdfc_silver_etf_fof_direct_growth": {
+      "scheme_id": "hdfc_silver_etf_fof_direct_growth",
+      "canonical_name": "HDFC Silver ETF Fund of Fund - Direct Plan - Growth",
+      "aliases": [
+        "hdfc-silver-etf-fof-direct-growth",
+        "hdfc-silver-etf-fund-fund",
+        "hdfc-silver-etf-fund-of-fund",
+        "hdfc silver etf fund of fund - direct plan - growth",
+        "hdfc silver etf fund of fund - direct plan - growth option",
+        "hdfc silver etf fund of fund direct plan growth",
+        "hdfc silver etf fund of fund direct growth",
+        "hdfc silver etf fof - direct plan - growth",
+        "hdfc silver etf fof direct growth",
+        "hdfc silver etf fund of fund",
+        "hdfc silver etf fund of funds",
+        "hdfc silver etf fof",
+        "hdfc silver fof",
+        "silver etf fund of fund",
+        "silver etf fund of funds",
+        "silver etf fof",
+        "silver fof"
+      ],
+      "groww_reference_url": "https://groww.in/mutual-funds/hdfc-silver-etf-fof-direct-growth",
+      "category": "Fund of Fund (Domestic)",
+      "is_elss": false,
+      "official_urls": {
+        "scheme_page": "https://www.hdfcfund.com/explore/mutual-funds/hdfc-silver-etf-fund-fund/direct",
+        "factsheet_pdf": "https://files.hdfcfund.com/s3fs-public/2026-11/HDFC%20MF%20Factsheet%20-%2031st%20Oct%202026.pdf",
+        "sid_pdf": "https://files.hdfcfund.com/s3fs-public/SID/2026-11/SID_HDFC%20Silver%20ETF%20Fund%20of%20Fund%20dated%20November%2025%2C%202026.pdf",
+        "kim_pdf": "https://files.hdfcfund.com/s3fs-public/KIM/2026-11/KIM_HDFC%20Silver%20ETF%20Fund%20of%20Fund%20dated%20November%2025%2C%202026.pdf"
+      },
+      "attributes": {
+        "expense_ratio_direct": {
+          "value": "0.21%",
+          "note": "Direct Plan TER; Regular Plan TER is 0.55%. Investors also bear recurring expenses of the underlying ETF scheme (subject to regulatory limits).",
+          "source_url": "https://files.hdfcfund.com/s3fs-public/2026-11/HDFC%20MF%20Factsheet%20-%2031st%20Oct%202026.pdf",
+          "source_doc_title": "HDFC Mutual Fund Monthly Factsheet",
+          "source_as_of_date": "2026-10-31"
+        },
+        "exit_load": {
+          "value": "1% if Units are redeemed or switched out within 15 days from the date of allotment; No Exit Load is payable on or after 15 days from the date of allotment.",
+          "note": "No Entry Load is charged. No Exit Load applies to intra-scheme Plan/Option switches.",
+          "source_url": "https://files.hdfcfund.com/s3fs-public/KIM/2026-11/KIM_HDFC%20Silver%20ETF%20Fund%20of%20Fund%20dated%20November%2025%2C%202026.pdf",
+          "source_doc_title": "KIM - HDFC Silver ETF Fund of Fund - Direct Plan - Growth",
+          "source_as_of_date": "2026-11-25"
+        },
+        "min_sip_amount": {
+          "value": "Rs. 100 (Daily, Weekly & Monthly SIP; Rs. 100 and any amount thereafter)",
+          "note": "HDFC SAI specifies Rs. 100 minimum per installment (minimum 6 installments, in multiples of Rs. 1/- thereafter) for Daily, Weekly, and Monthly SIP; Quarterly SIP starts at Rs. 1,500 (min 4 installments).",
+          "source_url": "https://files.hdfcfund.com/s3fs-public/2026-11/HDFC%20MF%20Factsheet%20-%2031st%20Oct%202026.pdf",
+          "source_doc_title": "HDFC Mutual Fund Monthly Factsheet",
+          "source_as_of_date": "2026-10-31"
+        },
+        "riskometer": {
+          "value": "Very High Risk",
+          "note": "Direct Plan Riskometer classification ('Very High') as on 2026-10-31 under SEBI's 6-level Riskometer scale.",
+          "source_url": "https://files.hdfcfund.com/s3fs-public/2026-11/HDFC%20MF%20Factsheet%20-%2031st%20Oct%202026.pdf",
+          "source_doc_title": "HDFC Mutual Fund Monthly Factsheet",
+          "source_as_of_date": "2026-10-31"
+        },
+        "benchmark_index": {
+          "value": "Domestic Prices of physical Silver (derived as per regulatory norms)",
+          "note": "Benchmark as disclosed in SID Part I under regulatory norms.",
+          "source_url": "https://files.hdfcfund.com/s3fs-public/SID/2026-11/SID_HDFC%20Silver%20ETF%20Fund%20of%20Fund%20dated%20November%2025%2C%202026.pdf",
+          "source_doc_title": "SID - HDFC Silver ETF Fund of Fund - Direct Plan - Growth",
+          "source_as_of_date": "2026-11-25"
+        }
+      }
+    },
+    "hdfc_multi_cap_direct_growth": {
+      "scheme_id": "hdfc_multi_cap_direct_growth",
+      "canonical_name": "HDFC Multi Cap Fund - Direct Plan - Growth",
+      "aliases": [
+        "hdfc-multi-cap-fund-direct-growth",
+        "hdfc-multi-cap-fund",
+        "hdfc multi cap fund - direct plan - growth",
+        "hdfc multi cap fund - direct plan - growth option",
+        "hdfc multi cap fund direct plan growth",
+        "hdfc multi cap fund direct growth",
+        "hdfc multi-cap fund direct growth",
+        "hdfc multicap fund direct growth",
+        "hdfc multi cap fund",
+        "hdfc multi-cap fund",
+        "hdfc multicap fund",
+        "hdfc multi cap",
+        "hdfc multi-cap",
+        "hdfc multicap"
+      ],
+      "groww_reference_url": "https://groww.in/mutual-funds/hdfc-multi-cap-fund-direct-growth",
+      "category": "Multi Cap Fund",
+      "is_elss": false,
+      "official_urls": {
+        "scheme_page": "https://www.hdfcfund.com/explore/mutual-funds/hdfc-multi-cap-fund/direct",
+        "factsheet_pdf": "https://files.hdfcfund.com/s3fs-public/2026-11/HDFC%20MF%20Factsheet%20-%2031st%20Oct%202026.pdf",
+        "sid_pdf": "https://files.hdfcfund.com/s3fs-public/SID/2026-11/SID_HDFC%20Multi%20Cap%20Fund%20dated%20November%2025%2C%202026.pdf",
+        "kim_pdf": "https://files.hdfcfund.com/s3fs-public/KIM/2026-11/KIM_HDFC%20Multi%20Cap%20Fund%20dated%20November%2025%2C%202026.pdf"
+      },
+      "attributes": {
+        "expense_ratio_direct": {
+          "value": "0.83%",
+          "note": "Direct Plan TER; Regular Plan TER is 1.66%.",
+          "source_url": "https://files.hdfcfund.com/s3fs-public/2026-11/HDFC%20MF%20Factsheet%20-%2031st%20Oct%202026.pdf",
+          "source_doc_title": "HDFC Mutual Fund Monthly Factsheet",
+          "source_as_of_date": "2026-10-31"
+        },
+        "exit_load": {
+          "value": "1.00% if Units are redeemed or switched out within 30 days from the date of allotment; No Exit Load is payable after 30 days from the date of allotment.",
+          "note": "No Entry Load is charged. No Exit Load applies to intra-scheme Plan/Option switches. Updated to 30 days in the 2026-11-25 KIM (the 2026-10-31 Factsheet reflected 1 year).",
+          "source_url": "https://files.hdfcfund.com/s3fs-public/KIM/2026-11/KIM_HDFC%20Multi%20Cap%20Fund%20dated%20November%2025%2C%202026.pdf",
+          "source_doc_title": "KIM - HDFC Multi Cap Fund - Direct Plan - Growth",
+          "source_as_of_date": "2026-11-25"
+        },
+        "min_sip_amount": {
+          "value": "Rs. 100 (Daily, Weekly & Monthly SIP; Rs. 100 and any amount thereafter)",
+          "note": "HDFC SAI specifies Rs. 100 minimum per installment (minimum 6 installments, in multiples of Rs. 1/- thereafter) for Daily, Weekly, and Monthly SIP; Quarterly SIP starts at Rs. 1,500 (min 4 installments).",
+          "source_url": "https://files.hdfcfund.com/s3fs-public/2026-11/HDFC%20MF%20Factsheet%20-%2031st%20Oct%202026.pdf",
+          "source_doc_title": "HDFC Mutual Fund Monthly Factsheet",
+          "source_as_of_date": "2026-10-31"
+        },
+        "riskometer": {
+          "value": "Very High Risk",
+          "note": "Direct Plan Riskometer classification ('Very High') as on 2026-10-31 under SEBI's 6-level Riskometer scale.",
+          "source_url": "https://files.hdfcfund.com/s3fs-public/2026-11/HDFC%20MF%20Factsheet%20-%2031st%20Oct%202026.pdf",
+          "source_doc_title": "HDFC Mutual Fund Monthly Factsheet",
+          "source_as_of_date": "2026-10-31"
+        },
+        "benchmark_index": {
+          "value": "Nifty 500 MULTICAP 50:25:25 (TRI)",
+          "note": "Total Return Index (TRI) Tier I benchmark as disclosed in SID Part I.",
+          "source_url": "https://files.hdfcfund.com/s3fs-public/SID/2026-11/SID_HDFC%20Multi%20Cap%20Fund%20dated%20November%2025%2C%202026.pdf",
+          "source_doc_title": "SID - HDFC Multi Cap Fund - Direct Plan - Growth",
+          "source_as_of_date": "2026-11-25"
+        }
+      }
+    }
+  }
+}

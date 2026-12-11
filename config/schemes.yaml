@@ -1,0 +1,157 @@
+# Canonical registry of the 5 HDFC Mutual Fund Direct-Growth schemes in scope.
+#
+# Source governance:
+# - `groww_reference_url` is preserved strictly as non-indexed seed metadata and
+#   slug/alias matching context. It is never fetched, indexed, or emitted.
+# - All crawlable and citable URLs under `official_urls` belong strictly to
+#   official HDFC Mutual Fund domains (`www.hdfcfund.com`, `files.hdfcfund.com`).
+# - Consolidated Monthly Factsheet as-of date: 2026-10-31 (published 2026-11).
+# - Scheme Information Documents (SID) & Key Information Memoranda (KIM) dated: 2026-11-25.
+
+amc: HDFC Mutual Fund
+
+schemes:
+  - scheme_id: hdfc_mid_cap_direct_growth
+    canonical_name: HDFC Mid Cap Fund - Direct Plan - Growth
+    category: Mid Cap Fund
+    is_elss: false
+    groww_reference_url: https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth
+    official_urls:
+      scheme_page: https://www.hdfcfund.com/explore/mutual-funds/hdfc-mid-cap-fund/direct
+      factsheet_pdf: https://files.hdfcfund.com/s3fs-public/2026-11/HDFC%20MF%20Factsheet%20-%2031st%20Oct%202026.pdf
+      sid_pdf: https://files.hdfcfund.com/s3fs-public/SID/2026-11/SID_HDFC%20Mid%20Cap%20Fund%20dated%20November%2025%2C%202026.pdf
+      kim_pdf: https://files.hdfcfund.com/s3fs-public/KIM/2026-11/KIM_HDFC%20Mid%20Cap%20Fund%20dated%20November%2025%2C%202026.pdf
+    aliases:
+      - hdfc-mid-cap-fund-direct-growth
+      - hdfc-mid-cap-fund
+      - hdfc mid cap fund - direct plan - growth
+      - hdfc mid cap fund - direct plan - growth option
+      - hdfc mid cap fund direct plan growth
+      - hdfc mid cap fund direct growth
+      - hdfc mid-cap fund direct growth
+      - hdfc midcap fund direct growth
+      - hdfc mid cap fund
+      - hdfc mid-cap fund
+      - hdfc midcap fund
+      - hdfc mid cap
+      - hdfc mid-cap
+      - hdfc midcap
+      # Former official name prior to June 2025 renaming
+      - hdfc mid-cap opportunities fund - direct plan - growth
+      - hdfc mid-cap opportunities fund direct growth
+      - hdfc mid-cap opportunities fund
+      - hdfc mid cap opportunities fund
+      - hdfc mid-cap opportunities
+      - hdfc mid cap opportunities
+
+  - scheme_id: hdfc_small_cap_direct_growth
+    canonical_name: HDFC Small Cap Fund - Direct Plan - Growth
+    category: Small Cap Fund
+    is_elss: false
+    groww_reference_url: https://groww.in/mutual-funds/hdfc-small-cap-fund-direct-growth
+    official_urls:
+      scheme_page: https://www.hdfcfund.com/explore/mutual-funds/hdfc-small-cap-fund/direct
+      factsheet_pdf: https://files.hdfcfund.com/s3fs-public/2026-11/HDFC%20MF%20Factsheet%20-%2031st%20Oct%202026.pdf
+      sid_pdf: https://files.hdfcfund.com/s3fs-public/SID/2026-11/SID_HDFC%20Small%20Cap%20Fund%20dated%20November%2025%2C%202026.pdf
+      kim_pdf: https://files.hdfcfund.com/s3fs-public/KIM/2026-11/KIM_HDFC%20Small%20Cap%20Fund%20dated%20November%2025%2C%202026.pdf
+    aliases:
+      - hdfc-small-cap-fund-direct-growth
+      - hdfc-small-cap-fund
+      - hdfc small cap fund - direct plan - growth
+      - hdfc small cap fund - direct plan - growth option
+      - hdfc small cap fund direct plan growth
+      - hdfc small cap fund direct growth
+      - hdfc small-cap fund direct growth
+      - hdfc smallcap fund direct growth
+      - hdfc small cap fund
+      - hdfc small-cap fund
+      - hdfc smallcap fund
+      - hdfc small cap
+      - hdfc small-cap
+      - hdfc smallcap
+
+  - scheme_id: hdfc_large_cap_direct_growth
+    canonical_name: HDFC Large Cap Fund - Direct Plan - Growth
+    category: Large Cap Fund
+    is_elss: false
+    groww_reference_url: https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth
+    official_urls:
+      scheme_page: https://www.hdfcfund.com/explore/mutual-funds/hdfc-large-cap-fund/direct
+      factsheet_pdf: https://files.hdfcfund.com/s3fs-public/2026-11/HDFC%20MF%20Factsheet%20-%2031st%20Oct%202026.pdf
+      sid_pdf: https://files.hdfcfund.com/s3fs-public/SID/2026-11/SID_HDFC%20Large%20Cap%20Fund%20dated%20November%2025%2C%202026.pdf
+      kim_pdf: https://files.hdfcfund.com/s3fs-public/KIM/2026-11/KIM_HDFC%20Large%20Cap%20Fund%20dated%20November%2025%2C%202026.pdf
+    aliases:
+      - hdfc-large-cap-fund-direct-growth
+      - hdfc-large-cap-fund
+      - hdfc large cap fund - direct plan - growth
+      - hdfc large cap fund - direct plan - growth option
+      - hdfc large cap fund direct plan growth
+      - hdfc large cap fund direct growth
+      - hdfc large-cap fund direct growth
+      - hdfc largecap fund direct growth
+      - hdfc large cap fund
+      - hdfc large-cap fund
+      - hdfc largecap fund
+      - hdfc large cap
+      - hdfc large-cap
+      - hdfc largecap
+      # Former official name prior to renaming
+      - hdfc top 100 fund - direct plan - growth
+      - hdfc top 100 fund direct growth
+      - hdfc top 100 fund
+      - hdfc top 100
+
+  - scheme_id: hdfc_silver_etf_fof_direct_growth
+    canonical_name: HDFC Silver ETF Fund of Fund - Direct Plan - Growth
+    category: Fund of Fund (Domestic)
+    is_elss: false
+    groww_reference_url: https://groww.in/mutual-funds/hdfc-silver-etf-fof-direct-growth
+    official_urls:
+      scheme_page: https://www.hdfcfund.com/explore/mutual-funds/hdfc-silver-etf-fund-fund/direct
+      factsheet_pdf: https://files.hdfcfund.com/s3fs-public/2026-11/HDFC%20MF%20Factsheet%20-%2031st%20Oct%202026.pdf
+      sid_pdf: https://files.hdfcfund.com/s3fs-public/SID/2026-11/SID_HDFC%20Silver%20ETF%20Fund%20of%20Fund%20dated%20November%2025%2C%202026.pdf
+      kim_pdf: https://files.hdfcfund.com/s3fs-public/KIM/2026-11/KIM_HDFC%20Silver%20ETF%20Fund%20of%20Fund%20dated%20November%2025%2C%202026.pdf
+    aliases:
+      - hdfc-silver-etf-fof-direct-growth
+      - hdfc-silver-etf-fund-fund
+      - hdfc-silver-etf-fund-of-fund
+      - hdfc silver etf fund of fund - direct plan - growth
+      - hdfc silver etf fund of fund - direct plan - growth option
+      - hdfc silver etf fund of fund direct plan growth
+      - hdfc silver etf fund of fund direct growth
+      - hdfc silver etf fof - direct plan - growth
+      - hdfc silver etf fof direct growth
+      - hdfc silver etf fund of fund
+      - hdfc silver etf fund of funds
+      - hdfc silver etf fof
+      - hdfc silver fof
+      - silver etf fund of fund
+      - silver etf fund of funds
+      - silver etf fof
+      - silver fof
+
+  - scheme_id: hdfc_multi_cap_direct_growth
+    canonical_name: HDFC Multi Cap Fund - Direct Plan - Growth
+    category: Multi Cap Fund
+    is_elss: false
+    groww_reference_url: https://groww.in/mutual-funds/hdfc-multi-cap-fund-direct-growth
+    official_urls:
+      scheme_page: https://www.hdfcfund.com/explore/mutual-funds/hdfc-multi-cap-fund/direct
+      factsheet_pdf: https://files.hdfcfund.com/s3fs-public/2026-11/HDFC%20MF%20Factsheet%20-%2031st%20Oct%202026.pdf
+      sid_pdf: https://files.hdfcfund.com/s3fs-public/SID/2026-11/SID_HDFC%20Multi%20Cap%20Fund%20dated%20November%2025%2C%202026.pdf
+      kim_pdf: https://files.hdfcfund.com/s3fs-public/KIM/2026-11/KIM_HDFC%20Multi%20Cap%20Fund%20dated%20November%2025%2C%202026.pdf
+    aliases:
+      - hdfc-multi-cap-fund-direct-growth
+      - hdfc-multi-cap-fund
+      - hdfc multi cap fund - direct plan - growth
+      - hdfc multi cap fund - direct plan - growth option
+      - hdfc multi cap fund direct plan growth
+      - hdfc multi cap fund direct growth
+      - hdfc multi-cap fund direct growth
+      - hdfc multicap fund direct growth
+      - hdfc multi cap fund
+      - hdfc multi-cap fund
+      - hdfc multicap fund
+      - hdfc multi cap
+      - hdfc multi-cap
+      - hdfc multicap
