@@ -1,0 +1,8 @@
+# Exclude Python backend, ingestion, snapshot data, and tests from Vercel static builds.
+# (Railway uses .dockerignore + Dockerfile and is unaffected by .vercelignore.)
+*
+!vercel.json
+!app/
+app/*
+!app/static/
+!app/static/**

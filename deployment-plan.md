@@ -29,9 +29,10 @@ flowchart LR
    - Installs CPU-only PyTorch (`--index-url https://download.pytorch.org/whl/cpu`) before `requirements.txt` to avoid multi-GB CUDA wheels.
    - Pre-caches `BAAI/bge-small-en-v1.5` into `/app/.cache/huggingface` during image build.
    - Copies `app/`, `config/`, `ingest/`, and `data/snapshot/current/`, binds `uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000}`, and configures `/api/health` healthcheck (`healthcheckTimeout = 120`).
-3. **Vercel Frontend Config & API Routing ([`vercel.json`](./vercel.json), [`app/static/config.js`](./app/static/config.js), [`app/static/index.html`](./app/static/index.html), [`app/static/app.js`](./app/static/app.js)):**
-   - `app/static/app.js` prefixes `/api/config` and `/api/chat` using `window.__API_BASE_URL__` (empty `""` locally for same-origin FastAPI serving, populated on Vercel from the `API_BASE_URL` environment variable during build).
-   - `vercel.json` sets `outputDirectory` to `app/static`, rewrites `/static/:path*` to `/:path*` so `/static/styles.css`, `/static/app.js`, and `/static/config.js` resolve identically on Vercel and locally, and adds security headers.
+3. **Vercel Frontend Config & API Routing ([`vercel.json`](./vercel.json), [`.vercelignore`](./.vercelignore), [`app/static/config.js`](./app/static/config.js), [`app/static/index.html`](./app/static/index.html), [`app/static/app.js`](./app/static/app.js)):**
+   - `vercel.json` explicitly sets `"framework": null` and `"installCommand": ""` (preventing Vercel's zero-config FastAPI detector from bundling `app/main.py` + `requirements.txt` into a >500 MB Python Lambda), sets `outputDirectory` to `app/static`, rewrites `/static/:path*` to `/:path*`, and adds security headers.
+   - `.vercelignore` excludes backend Python/data/tests on Vercel CLI uploads while keeping Railway's `.dockerignore` separate.
+   - `app/static/app.js` prefixes `/api/config` and `/api/chat` using `window.__API_BASE_URL__` (empty `""` locally for same-origin FastAPI serving, populated on Vercel from `API_BASE_URL` during build).
 
 ---
 

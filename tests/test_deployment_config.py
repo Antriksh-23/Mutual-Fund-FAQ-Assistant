@@ -63,11 +63,17 @@ def test_cors_settings_parsing_and_middleware_enforcement(tmp_path: Path) -> Non
 
 def test_vercel_railway_docker_and_frontend_runtime_config() -> None:
     vercel_cfg = json.loads((PROJECT_ROOT / "vercel.json").read_text(encoding="utf-8"))
+    assert vercel_cfg["framework"] is None
+    assert vercel_cfg["installCommand"] == ""
     assert vercel_cfg["outputDirectory"] == "app/static"
     assert any(
         r.get("source") == "/static/:path*" and r.get("destination") == "/:path*"
         for r in vercel_cfg.get("rewrites", [])
     )
+
+    vercelignore = (PROJECT_ROOT / ".vercelignore").read_text(encoding="utf-8")
+    assert "!app/static/**" in vercelignore
+    assert "requirements.txt" not in vercelignore or "*" in vercelignore
 
     config_js = (STATIC_DIR / "config.js").read_text(encoding="utf-8")
     assert "__API_BASE_URL__" in config_js

@@ -1,5 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "",
   "buildCommand": "node -e \"const fs=require('fs');const u=(process.env.API_BASE_URL||'').trim().replace(/\\/+$/,'');fs.writeFileSync('app/static/config.js','window.__API_BASE_URL__ = '+JSON.stringify(u)+';\\n');\"",
   "outputDirectory": "app/static",
   "rewrites": [
