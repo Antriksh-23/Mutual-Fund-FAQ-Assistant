@@ -9,71 +9,155 @@
     type="image/svg+xml"
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f2942'/%3E%3Cpath d='M9 22V10h4.5l2.5 5.5L18.5 10H23v12h-3v-7l-2.8 6h-2.4L12 15v7H9z' fill='%23ffffff'/%3E%3C/svg%3E"
   />
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'institutional-navy': '#0F2942',
+            'on-institutional-navy': '#FFFFFF',
+            'slate-canvas': '#F4F6F9',
+            'elevated-card': '#FFFFFF',
+            'cool-border': '#D7E0EB',
+            'emerald-verified': '#0E6B62',
+            'on-emerald-verified': '#FFFFFF',
+            'emerald-container': '#E6F4F2',
+            'on-emerald-container': '#064E47',
+            'amber-surface': '#FEF3C7',
+            'on-amber-surface': '#78350F',
+            'amber-accent': '#F59E0B',
+            'crimson-surface': '#FEF2F2',
+            'on-crimson-surface': '#991B1B',
+            'crimson-border': '#FECACA',
+            'primary': '#0F2942',
+            'on-primary': '#FFFFFF',
+            'primary-hover': '#19324B',
+            'surface': '#F4F6F9',
+            'on-surface': '#181C21',
+            'surface-card': '#FFFFFF',
+            'surface-inset': '#F8FAFC',
+            'on-surface-muted': '#43474D',
+            'outline': '#D7E0EB',
+            'outline-strong': '#95ADCC',
+          },
+          borderRadius: {
+            'sm': '6px',
+            'DEFAULT': '8px',
+            'md': '12px',
+            'full': '9999px',
+          },
+          spacing: {
+            'xs': '4px',
+            'sm': '8px',
+            'md': '12px',
+            'lg': '16px',
+            'xl': '20px',
+            '2xl': '24px',
+            '3xl': '32px',
+          },
+          fontFamily: {
+            'headline': ['"Inter"', 'sans-serif'],
+            'title': ['"Inter"', 'sans-serif'],
+            'body': ['"Inter"', 'sans-serif'],
+            'label': ['"Inter"', 'sans-serif'],
+            'mono': ['"Source Code Pro"', 'monospace'],
+          },
+          fontSize: {
+            'headline-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+            'headline-md': ['17px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+            'title-md': ['15px', { lineHeight: '22px', fontWeight: '600' }],
+            'body-md': ['15px', { lineHeight: '1.55', fontWeight: '400' }],
+            'body-sm': ['14px', { lineHeight: '1.55', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+            'label-md': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+            'label-sm': ['11px', { lineHeight: '16px', fontWeight: '500' }],
+            'mono-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+          },
+          transitionDuration: {
+            'state-change': '120ms',
+            'surface-enter': '180ms',
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+            'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+          },
+        },
+      },
+    };
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@500&display=swap"
     rel="stylesheet"
   />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block"
+    rel="stylesheet"
+  />
   <link rel="stylesheet" href="/static/styles.css" />
 </head>
-<body>
-  <div class="page-shell">
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="page-shell min-h-screen flex flex-col bg-surface text-on-surface">
+
     <!-- A. Sticky Top Header & Persistent Compliance Disclaimer -->
-    <header class="site-header" role="banner">
-      <div class="header-inner">
-        <div class="brand-group">
-          <div class="brand-mark" aria-hidden="true">MF</div>
-          <div class="brand-copy">
-            <h1 class="brand-title">HDFC Mutual Fund FAQ Assistant</h1>
-            <p class="brand-subtitle">Verified HDFC AMC, AMFI &amp; SEBI Sources</p>
+    <header class="site-header sticky top-0 z-30 w-full bg-institutional-navy text-on-institutional-navy shadow-sm" role="banner">
+      <div class="header-inner w-full mx-auto px-lg sm:px-2xl py-md flex flex-col sm:flex-row sm:items-center sm:justify-between gap-sm sm:gap-lg" style="max-width: 860px;">
+        <div class="brand-group flex items-center gap-sm sm:gap-md min-w-0">
+          <div class="brand-mark w-9 h-9 sm:w-10 sm:h-10 rounded bg-surface-card text-institutional-navy flex items-center justify-center shrink-0 border border-outline-strong" aria-hidden="true">
+            <span class="font-headline text-title-md tracking-tight">MF</span>
+          </div>
+          <div class="min-w-0">
+            <h1 class="brand-title font-headline text-headline-md sm:text-headline-lg text-on-institutional-navy text-balance">
+              HDFC Mutual Fund FAQ Assistant
+            </h1>
+            <p class="brand-subtitle font-label text-label-sm sm:text-label-md text-outline">
+              Verified HDFC AMC, AMFI &amp; SEBI Sources
+            </p>
           </div>
         </div>
-        <div class="header-status">
-          <span class="corpus-badge" id="corpus-badge" aria-label="Corpus snapshot date">
-            <svg class="icon-xs" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
-              <rect x="3" y="4.5" width="14" height="12.5" rx="2" />
-              <path d="M6.5 2.5v3M13.5 2.5v3M3 8.5h14" stroke-linecap="round" />
-            </svg>
-            <span>Snapshot: <span id="corpus-as-of">2026-11-25</span></span>
+        <div class="shrink-0 flex items-center">
+          <span
+            id="corpus-badge"
+            aria-label="Corpus snapshot date"
+            class="corpus-badge inline-flex items-center gap-xs px-sm sm:px-md py-xs rounded-full bg-primary-hover text-on-institutional-navy border border-outline-strong/40 tabular-nums"
+          >
+            <span class="material-symbols-outlined" style="font-size: 14px;" aria-hidden="true">calendar_today</span>
+            <span class="font-mono text-mono-sm">Snapshot: <span id="corpus-as-of">2026-11-25</span></span>
           </span>
         </div>
       </div>
 
       <!-- Persistent, Non-Collapsible Top Disclaimer Banner -->
-      <div class="disclaimer-banner" role="note" aria-label="Regulatory disclaimer">
-        <div class="disclaimer-inner">
-          <svg class="disclaimer-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-            <path
-              fill-rule="evenodd"
-              d="M8.485 2.495c.673-1.167 2.357-1.167 3.03 0l6.28 10.875c.673 1.167-.17 2.625-1.516 2.625H3.72c-1.347 0-2.189-1.458-1.515-2.625L8.485 2.495zM10 6a.75.75 0 01.75.75v3.5a.75.75 0 01-1.5 0v-3.5A.75.75 0 0110 6zm0 9a1 1 0 100-2 1 1 0 000 2z"
-              clip-rule="evenodd"
-            />
-          </svg>
-          <p id="disclaimer-text" class="disclaimer-text">Facts-only. No investment advice.</p>
+      <div class="disclaimer-banner w-full bg-amber-surface text-on-amber-surface border-t border-b border-amber-accent" role="note" aria-label="Regulatory disclaimer">
+        <div class="disclaimer-inner w-full mx-auto px-lg sm:px-2xl py-sm flex items-center gap-sm" style="max-width: 860px;">
+          <span class="material-symbols-outlined shrink-0" style="font-size: 18px;" aria-hidden="true">warning</span>
+          <p id="disclaimer-text" class="disclaimer-text font-label text-label-lg">
+            Facts-only. No investment advice.
+          </p>
         </div>
       </div>
     </header>
 
     <!-- Main Single-Column Conversational Workspace -->
-    <main class="app-shell">
+    <main class="app-shell flex-1 w-full mx-auto px-lg sm:px-2xl py-lg sm:py-2xl flex flex-col gap-lg sm:gap-2xl" style="max-width: 860px;">
+
       <!-- B. Welcome & Supported Scope Card -->
-      <section class="welcome-card" aria-labelledby="welcome-heading">
-        <div class="welcome-top">
-          <h2 id="welcome-heading" class="section-eyebrow">Supported Scope</h2>
-          <span class="zero-pii-pill" role="status">
-            <svg class="icon-xs icon-emerald" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-              <path
-                fill-rule="evenodd"
-                d="M10 2a4 4 0 00-4 4v2H5a2 2 0 00-2 2v6a2 2 0 002 2h10a2 2 0 002-2v-6a2 2 0 00-2-2h-1V6a4 4 0 00-4-4zm2.5 6V6a2.5 2.5 0 10-5 0v2h5z"
-                clip-rule="evenodd"
-              />
-            </svg>
-            <span>Zero-PII · Stateless</span>
+      <section aria-labelledby="welcome-heading" class="welcome-card bg-surface-card border border-cool-border rounded-md p-lg sm:p-2xl flex flex-col gap-md sm:gap-lg">
+        <div class="flex items-center justify-between gap-sm sm:gap-md flex-wrap">
+          <h2 id="welcome-heading" class="font-label text-label-md uppercase tracking-wider text-on-surface-muted">
+            Supported Scope
+          </h2>
+          <span role="status" class="zero-pii-pill inline-flex items-center gap-xs px-sm sm:px-md py-xs rounded-full bg-surface-inset text-on-surface-muted border border-cool-border">
+            <span class="material-symbols-outlined text-emerald-verified" style="font-size: 14px;" aria-hidden="true">lock</span>
+            <span class="font-label text-label-md">Zero-PII · Stateless</span>
           </span>
         </div>
 
-        <p id="welcome-message" class="welcome-copy">
+        <p id="welcome-message" class="font-body text-body-sm sm:text-body-md text-on-surface text-pretty">
           Welcome! Ask objective, verifiable questions about 5 HDFC Mutual Fund Direct-Growth schemes
           (HDFC Mid Cap Fund, HDFC Small Cap Fund, HDFC Large Cap Fund, HDFC Multi Cap Fund, and
           HDFC Silver ETF Fund of Fund) as well as general mutual fund rules like ELSS lock-in and
@@ -81,63 +165,51 @@
         </p>
 
         <!-- Supported Schemes Strip -->
-        <div class="schemes-block">
-          <span class="block-label">Covered Direct-Growth Schemes</span>
-          <ul id="supported-schemes-list" class="schemes-strip" aria-label="Supported mutual fund schemes">
-            <li class="scheme-tag">HDFC Mid Cap (Direct-Growth)</li>
-            <li class="scheme-tag">HDFC Small Cap (Direct-Growth)</li>
-            <li class="scheme-tag">HDFC Large Cap (Direct-Growth)</li>
-            <li class="scheme-tag">HDFC Silver ETF FoF (Direct-Growth)</li>
-            <li class="scheme-tag">HDFC Multi Cap (Direct-Growth)</li>
+        <div class="flex flex-col gap-sm">
+          <span class="font-label text-label-md text-on-surface-muted">
+            Covered Direct-Growth Schemes
+          </span>
+          <ul id="supported-schemes-list" class="schemes-strip flex flex-wrap items-center gap-xs sm:gap-sm" aria-label="Supported mutual fund schemes">
+            <li class="scheme-tag inline-flex items-center px-sm sm:px-md py-xs rounded-full bg-surface-inset text-on-surface border border-cool-border font-label text-label-sm sm:text-label-md">HDFC Mid Cap (Direct-Growth)</li>
+            <li class="scheme-tag inline-flex items-center px-sm sm:px-md py-xs rounded-full bg-surface-inset text-on-surface border border-cool-border font-label text-label-sm sm:text-label-md">HDFC Small Cap (Direct-Growth)</li>
+            <li class="scheme-tag inline-flex items-center px-sm sm:px-md py-xs rounded-full bg-surface-inset text-on-surface border border-cool-border font-label text-label-sm sm:text-label-md">HDFC Large Cap (Direct-Growth)</li>
+            <li class="scheme-tag inline-flex items-center px-sm sm:px-md py-xs rounded-full bg-surface-inset text-on-surface border border-cool-border font-label text-label-sm sm:text-label-md">HDFC Silver ETF FoF (Direct-Growth)</li>
+            <li class="scheme-tag inline-flex items-center px-sm sm:px-md py-xs rounded-full bg-surface-inset text-on-surface border border-cool-border font-label text-label-sm sm:text-label-md">HDFC Multi Cap (Direct-Growth)</li>
           </ul>
-          <p class="topics-hint">
-            Expense ratio, exit load, minimum SIP, riskometer, benchmark index, ELSS 3-year lock-in,
-            and capital gains / CAS statements.
+          <p class="font-body text-body-sm text-on-surface-muted text-pretty">
+            Expense ratio, exit load, minimum SIP, riskometer, benchmark index, ELSS 3-year lock-in, and capital gains / CAS statements.
           </p>
         </div>
 
         <!-- Interactive Example Chips -->
-        <div class="examples-block">
-          <p class="block-label">Try an example question:</p>
-          <div id="example-chips" class="example-chips" role="group" aria-label="Example questions">
+        <div class="pt-md border-t border-cool-border flex flex-col gap-sm">
+          <span class="font-label text-label-md text-on-surface-muted">
+            Try an example question:
+          </span>
+          <div id="example-chips" class="example-chips grid grid-cols-1 md:grid-cols-3 gap-sm items-stretch" role="group" aria-label="Example questions">
             <button
               type="button"
               class="example-chip"
               data-question="What is the expense ratio of HDFC Mid Cap Fund Direct Growth?"
             >
-              <svg class="chip-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-                <path
-                  d="M4.5 5.5h11a1.5 1.5 0 011.5 1.5v6a1.5 1.5 0 01-1.5 1.5H8l-3.5 2.5v-2.5H4.5A1.5 1.5 0 013 13V7a1.5 1.5 0 011.5-1.5z"
-                  stroke-linejoin="round"
-                />
-              </svg>
-              <span class="chip-text">What is the expense ratio of HDFC Mid Cap Fund Direct Growth?</span>
+              <span class="material-symbols-outlined chip-icon" style="font-size: 16px;" aria-hidden="true">chat_bubble_outline</span>
+              <span class="font-body text-body-sm text-on-surface">What is the expense ratio of HDFC Mid Cap Fund Direct Growth?</span>
             </button>
             <button
               type="button"
               class="example-chip"
               data-question="What is the exit load and minimum SIP for HDFC Small Cap Fund?"
             >
-              <svg class="chip-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-                <path
-                  d="M4.5 5.5h11a1.5 1.5 0 011.5 1.5v6a1.5 1.5 0 01-1.5 1.5H8l-3.5 2.5v-2.5H4.5A1.5 1.5 0 013 13V7a1.5 1.5 0 011.5-1.5z"
-                  stroke-linejoin="round"
-                />
-              </svg>
-              <span class="chip-text">What is the exit load and minimum SIP for HDFC Small Cap Fund?</span>
+              <span class="material-symbols-outlined chip-icon" style="font-size: 16px;" aria-hidden="true">chat_bubble_outline</span>
+              <span class="font-body text-body-sm text-on-surface">What is the exit load and minimum SIP for HDFC Small Cap Fund?</span>
             </button>
             <button
               type="button"
               class="example-chip"
               data-question="How can I download my mutual fund capital gains statement?"
             >
-              <svg class="chip-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-                <path
-                  d="M4.5 5.5h11a1.5 1.5 0 011.5 1.5v6a1.5 1.5 0 01-1.5 1.5H8l-3.5 2.5v-2.5H4.5A1.5 1.5 0 013 13V7a1.5 1.5 0 011.5-1.5z"
-                  stroke-linejoin="round"
-                />
-              </svg>
-              <span class="chip-text">How can I download my mutual fund capital gains statement?</span>
+              <span class="material-symbols-outlined chip-icon" style="font-size: 16px;" aria-hidden="true">chat_bubble_outline</span>
+              <span class="font-body text-body-sm text-on-surface">How can I download my mutual fund capital gains statement?</span>
             </button>
           </div>
         </div>
@@ -146,17 +218,16 @@
       <!-- C. In-Memory Conversation Thread (current browser tab only) -->
       <section
         id="chat-thread"
-        class="chat-thread"
+        class="chat-thread flex flex-col gap-lg sm:gap-xl"
         aria-live="polite"
         aria-label="Conversation thread"
       >
-        <div id="empty-state" class="empty-state">
-          <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-            <path d="M12 3l7 3v5.5c0 4.5-3 8.3-7 9.5-4-1.2-7-5-7-9.5V6l7-3z" stroke-linejoin="round" />
-            <path d="M9.5 12l1.8 1.8 3.4-3.6" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
-          <p class="empty-title">Ask a factual mutual fund question</p>
-          <p class="empty-copy">
+        <div id="empty-state" class="empty-state border border-dashed border-outline-strong rounded-md bg-surface-card p-xl sm:p-3xl text-center flex flex-col items-center gap-sm">
+          <span class="material-symbols-outlined text-on-surface-muted" style="font-size: 28px;" aria-hidden="true">verified_user</span>
+          <p class="font-headline text-title-md text-on-surface">
+            Ask a factual mutual fund question
+          </p>
+          <p class="font-body text-body-sm text-on-surface-muted max-w-prose text-pretty">
             Click one of the example questions above or enter your own query below. Answers are
             strictly grounded in official HDFC AMC, AMFI, and SEBI documents.
           </p>
@@ -164,10 +235,10 @@
       </section>
     </main>
 
-    <!-- D. Sticky Zero-PII Query Composer Footer -->
-    <footer class="composer-dock">
-      <div class="composer-inner">
-        <form id="chat-form" class="chat-form" autocomplete="off" novalidate>
+    <!-- D. Sticky Bottom Query Composer -->
+    <footer class="composer-dock sticky bottom-0 z-30 w-full bg-surface-card border-t border-cool-border shadow-sm">
+      <div class="composer-inner w-full mx-auto px-lg sm:px-2xl py-md flex flex-col gap-sm" style="max-width: 860px;">
+        <form id="chat-form" class="chat-form flex flex-col sm:flex-row sm:items-stretch gap-sm" autocomplete="off" novalidate>
           <label for="query-input" class="sr-only">
             Ask a factual mutual fund question (do not enter personal details)
           </label>
@@ -175,7 +246,7 @@
             id="query-input"
             name="query"
             type="text"
-            class="query-input"
+            class="query-input flex-1 min-w-0 rounded border border-cool-border bg-surface-card px-md py-sm font-body text-body-sm sm:text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
             maxlength="1000"
             autocomplete="off"
             autocorrect="off"
@@ -185,36 +256,40 @@
             placeholder="Ask a factual MF question (do not enter PAN, Aadhaar, account no., OTP, email, or phone)..."
             required
           />
-          <div class="form-actions">
-            <button
-              type="button"
-              id="clear-btn"
-              class="btn-secondary"
-              title="Clear current tab view"
-              hidden
-            >
-              Clear
-            </button>
-            <button type="submit" id="send-btn" class="btn-primary">
-              Send
-            </button>
+          <div class="composer-actions-row flex items-center justify-between sm:justify-end gap-sm shrink-0">
+            <span id="char-counter-mobile" class="sm:hidden font-mono text-mono-sm text-on-surface-muted tabular-nums" aria-hidden="true">
+              0 / 1000
+            </span>
+            <div class="flex items-center gap-sm">
+              <button
+                type="button"
+                id="clear-btn"
+                class="btn-secondary inline-flex items-center justify-center px-md sm:px-lg py-sm rounded bg-surface-card text-on-surface border border-cool-border hover:bg-surface-inset focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change shrink-0"
+                title="Clear current tab view"
+                hidden
+              >
+                <span class="font-label text-label-lg">Clear</span>
+              </button>
+              <button
+                type="submit"
+                id="send-btn"
+                class="btn-primary inline-flex items-center justify-center gap-xs px-lg sm:px-xl py-sm rounded bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change disabled:opacity-50 disabled:cursor-not-allowed shrink-0"
+              >
+                <span class="font-label text-label-lg">Send</span>
+              </button>
+            </div>
           </div>
         </form>
 
-        <div class="composer-meta">
-          <p id="privacy-reminder" class="privacy-note">
-            <svg class="privacy-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-              <path
-                fill-rule="evenodd"
-                d="M10 2.25a.75.75 0 01.29.058l6.25 2.5A.75.75 0 0117 5.5v4.625c0 3.74-2.55 7.058-6.77 8.103a.75.75 0 01-.46 0C5.55 17.183 3 13.865 3 10.125V5.5a.75.75 0 01.46-.692l6.25-2.5A.75.75 0 0110 2.25z"
-                clip-rule="evenodd"
-              />
-            </svg>
-            <span>
-              Never enter PAN, Aadhaar, account/folio numbers, OTPs, emails, or phone numbers. Session is not saved.
-            </span>
+        <!-- Meta Row: Privacy Reminder + Character Counter -->
+        <div class="composer-meta flex items-center justify-between gap-md flex-wrap">
+          <p id="privacy-reminder" class="privacy-note font-label text-label-sm text-on-crimson-surface flex items-center gap-xs">
+            <span class="material-symbols-outlined shrink-0" style="font-size: 14px;" aria-hidden="true">shield</span>
+            <span>Never enter PAN, Aadhaar, account/folio numbers, OTPs, emails, or phone numbers. Session is not saved.</span>
           </p>
-          <span id="char-counter" class="char-counter" aria-live="off">0 / 1000</span>
+          <span id="char-counter" class="hidden sm:inline font-mono text-mono-sm text-on-surface-muted tabular-nums shrink-0" aria-live="off">
+            0 / 1000
+          </span>
         </div>
       </div>
     </footer>
