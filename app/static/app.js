@@ -2,18 +2,20 @@
  * Strictly stateless in-memory browser-tab session:
  *   - Zero persistent web storage or cookies
  *   - Dynamic bootstrap from GET /api/config
- *   - Safe DOM rendering via textContent only
+ *   - Safe DOM rendering via createElement/textContent only
  */
 (function () {
   "use strict";
 
+  const SVG_NS = "http://www.w3.org/2000/svg";
+
   const ROUTE_BADGE_MAP = {
-    FACTUAL_SCHEME: { label: "Verified Official Fact", cls: "factual" },
-    FACTUAL_REGULATORY_PROCESS: { label: "Official Rule / Process", cls: "factual" },
-    ADVISORY: { label: "Facts-Only Policy Notice", cls: "policy" },
-    PERFORMANCE: { label: "Official Factsheet Disclosure", cls: "policy" },
-    OUT_OF_SCOPE: { label: "Supported Scope Notice", cls: "policy" },
-    PII_BLOCKED: { label: "Privacy Notice — Input Discarded", cls: "pii" },
+    FACTUAL_SCHEME: { label: "Verified Official Fact", cls: "factual", icon: "verified" },
+    FACTUAL_REGULATORY_PROCESS: { label: "Official Rule / Process", cls: "factual", icon: "verified" },
+    ADVISORY: { label: "Facts-Only Policy Notice", cls: "policy", icon: "info" },
+    PERFORMANCE: { label: "Official Factsheet Disclosure", cls: "policy", icon: "info" },
+    OUT_OF_SCOPE: { label: "Supported Scope Notice", cls: "policy", icon: "info" },
+    PII_BLOCKED: { label: "Privacy Notice — Input Discarded", cls: "pii", icon: "gpp_maybe" },
   };
 
   const MAX_QUERY_LEN = 1000;
@@ -32,6 +34,69 @@
   const charCounterEl = document.getElementById("char-counter");
 
   let isSubmitting = false;
+
+  function createSvgIcon(kind, className) {
+    const svg = document.createElementNS(SVG_NS, "svg");
+    svg.setAttribute("viewBox", "0 0 20 20");
+    svg.setAttribute("aria-hidden", "true");
+    svg.setAttribute("class", className);
+
+    if (kind === "chat") {
+      svg.setAttribute("fill", "none");
+      svg.setAttribute("stroke", "currentColor");
+      svg.setAttribute("stroke-width", "1.7");
+      const path = document.createElementNS(SVG_NS, "path");
+      path.setAttribute(
+        "d",
+        "M4.5 5.5h11a1.5 1.5 0 011.5 1.5v6a1.5 1.5 0 01-1.5 1.5H8l-3.5 2.5v-2.5H4.5A1.5 1.5 0 013 13V7a1.5 1.5 0 011.5-1.5z"
+      );
+      path.setAttribute("stroke-linejoin", "round");
+      svg.appendChild(path);
+      return svg;
+    }
+
+    if (kind === "open_in_new") {
+      svg.setAttribute("fill", "none");
+      svg.setAttribute("stroke", "currentColor");
+      svg.setAttribute("stroke-width", "1.75");
+      const path = document.createElementNS(SVG_NS, "path");
+      path.setAttribute(
+        "d",
+        "M11 4h5v5M16 4l-7 7M14.5 11.5v3.5a1.5 1.5 0 01-1.5 1.5H5a1.5 1.5 0 01-1.5-1.5V7A1.5 1.5 0 015 5.5h3.5"
+      );
+      path.setAttribute("stroke-linecap", "round");
+      path.setAttribute("stroke-linejoin", "round");
+      svg.appendChild(path);
+      return svg;
+    }
+
+    svg.setAttribute("fill", "currentColor");
+    const path = document.createElementNS(SVG_NS, "path");
+    if (kind === "verified") {
+      path.setAttribute("fill-rule", "evenodd");
+      path.setAttribute("clip-rule", "evenodd");
+      path.setAttribute(
+        "d",
+        "M10 1.75l2.15 1.4 2.53-.15 1.15 2.27 2.27 1.15-.15 2.53L18.25 10l-1.4 2.15.15 2.53-2.27 1.15-1.15 2.27-2.53-.15L10 18.25l-2.15-1.4-2.53.15-1.15-2.27-2.27-1.15.15-2.53L1.75 10l1.4-2.15-.15-2.53 2.27-1.15 1.15-2.27 2.53.15L10 1.75zm3.28 6.53a.75.75 0 00-1.06-1.06L9.25 10.19 7.78 8.72a.75.75 0 00-1.06 1.06l2 2a.75.75 0 001.06 0l3.5-3.5z"
+      );
+    } else if (kind === "gpp_maybe") {
+      path.setAttribute("fill-rule", "evenodd");
+      path.setAttribute("clip-rule", "evenodd");
+      path.setAttribute(
+        "d",
+        "M10 2.25a.75.75 0 01.29.058l6.25 2.5A.75.75 0 0117 5.5v4.625c0 3.74-2.55 7.058-6.77 8.103a.75.75 0 01-.46 0C5.55 17.183 3 13.865 3 10.125V5.5a.75.75 0 01.46-.692l6.25-2.5A.75.75 0 0110 2.25zm0 4a.75.75 0 00-.75.75v3.25a.75.75 0 001.5 0V7a.75.75 0 00-.75-.75zm0 7a1 1 0 100-2 1 1 0 000 2z"
+      );
+    } else {
+      path.setAttribute("fill-rule", "evenodd");
+      path.setAttribute("clip-rule", "evenodd");
+      path.setAttribute(
+        "d",
+        "M10 18a8 8 0 100-16 8 8 0 000 16zm.75-11.25a.75.75 0 10-1.5 0v.5a.75.75 0 001.5 0v-.5zM9.25 9.5a.75.75 0 000 1.5h.25v2.75a.75.75 0 001.5 0v-3.5A.75.75 0 0010.25 9.5h-1z"
+      );
+    }
+    svg.appendChild(path);
+    return svg;
+  }
 
   function updateCharCounter() {
     if (!queryInputEl || !charCounterEl) return;
@@ -88,7 +153,14 @@
       btn.type = "button";
       btn.className = "example-chip";
       btn.dataset.question = qText;
-      btn.textContent = qText;
+
+      const icon = createSvgIcon("chat", "chip-icon");
+      const label = document.createElement("span");
+      label.className = "chip-text";
+      label.textContent = qText;
+
+      btn.appendChild(icon);
+      btn.appendChild(label);
       btn.addEventListener("click", function () {
         if (isSubmitting) return;
         if (queryInputEl) {
@@ -159,6 +231,7 @@
   function createLoadingCard() {
     const card = document.createElement("div");
     card.className = "loading-card";
+    card.setAttribute("role", "status");
     card.setAttribute("aria-busy", "true");
 
     const spinner = document.createElement("span");
@@ -174,17 +247,32 @@
   }
 
   function createAssistantCard(data) {
+    const row = document.createElement("div");
+    row.className = "assistant-row";
+
     const card = document.createElement("article");
-    card.className = "assistant-card";
+    card.className = data.route === "PII_BLOCKED" ? "assistant-card is-pii" : "assistant-card";
 
     const routeInfo = ROUTE_BADGE_MAP[data.route] || {
       label: "Official Response",
       cls: "factual",
+      icon: "verified",
     };
+
+    const cardHeader = document.createElement("header");
+    cardHeader.className = "card-header";
+
     const badge = document.createElement("span");
     badge.className = "route-badge " + routeInfo.cls;
-    badge.textContent = routeInfo.label;
-    card.appendChild(badge);
+    badge.setAttribute("role", "status");
+    badge.appendChild(createSvgIcon(routeInfo.icon, "badge-icon"));
+
+    const badgeText = document.createElement("span");
+    badgeText.textContent = routeInfo.label;
+    badge.appendChild(badgeText);
+
+    cardHeader.appendChild(badge);
+    card.appendChild(cardHeader);
 
     const prose = document.createElement("p");
     prose.className = "answer-prose";
@@ -192,7 +280,7 @@
     prose.textContent = sentences.join(" ");
     card.appendChild(prose);
 
-    const citationBox = document.createElement("div");
+    const citationBox = document.createElement("footer");
     citationBox.className = "citation-box";
 
     const citationLine = document.createElement("div");
@@ -207,7 +295,11 @@
     anchor.href = data.citation_url;
     anchor.target = "_blank";
     anchor.rel = "noopener noreferrer";
-    anchor.textContent = data.citation_label || data.citation_url;
+
+    const anchorLabel = document.createElement("span");
+    anchorLabel.textContent = data.citation_label || data.citation_url;
+    anchor.appendChild(anchorLabel);
+    anchor.appendChild(createSvgIcon("open_in_new", "icon-xs"));
 
     citationLine.appendChild(prefix);
     citationLine.appendChild(anchor);
@@ -228,25 +320,39 @@
     citationBox.appendChild(freshness);
     card.appendChild(citationBox);
 
-    return card;
+    row.appendChild(card);
+    return row;
   }
 
   function createErrorCard(messageText) {
+    const row = document.createElement("div");
+    row.className = "assistant-row";
+
     const card = document.createElement("article");
     card.className = "assistant-card is-error";
     card.setAttribute("role", "alert");
 
+    const cardHeader = document.createElement("header");
+    cardHeader.className = "card-header";
+
     const badge = document.createElement("span");
     badge.className = "route-badge pii";
-    badge.textContent = "Request Notice";
+    badge.appendChild(createSvgIcon("gpp_maybe", "badge-icon"));
+
+    const badgeText = document.createElement("span");
+    badgeText.textContent = "Request Notice";
+    badge.appendChild(badgeText);
+
+    cardHeader.appendChild(badge);
+    card.appendChild(cardHeader);
 
     const msg = document.createElement("p");
     msg.className = "answer-prose";
     msg.textContent = messageText;
 
-    card.appendChild(badge);
     card.appendChild(msg);
-    return card;
+    row.appendChild(card);
+    return row;
   }
 
   function scrollToBottom(element) {
@@ -280,12 +386,16 @@
     const turnGroup = document.createElement("div");
     turnGroup.className = "turn-group";
 
+    const userRow = document.createElement("div");
+    userRow.className = "user-row";
+
     const userBubble = document.createElement("div");
     userBubble.className = "user-bubble";
     userBubble.textContent = query;
+    userRow.appendChild(userBubble);
 
     const loadingCard = createLoadingCard();
-    turnGroup.appendChild(userBubble);
+    turnGroup.appendChild(userRow);
     turnGroup.appendChild(loadingCard);
     chatThreadEl.appendChild(turnGroup);
     scrollToBottom(loadingCard);
