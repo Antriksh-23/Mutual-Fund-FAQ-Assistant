@@ -106,12 +106,21 @@ cp .env.example .env
   EMBEDDING_PROVIDER=local
   ```
 - **Option D — Zero-Key Deterministic Mode:** Even with no API key set, Tier A lookups and deterministic Tier B fallbacks operate gracefully without crashing.
+- **Snapshot Freshness & Hot-Reload Controls (Optional, see `.env.example`):**
+  ```env
+  SNAPSHOT_MAX_AGE_DAYS=40
+  ENABLE_SNAPSHOT_HOT_RELOAD=true
+  SNAPSHOT_POLL_INTERVAL_SECONDS=30.0
+  ADMIN_RELOAD_TOKEN=
+  ```
 
 ### 3. Run the Web Server
 ```bash
 uvicorn app.main:app --reload
 ```
-Open `http://127.0.0.1:8000/` in your browser. Health and bootstrap metadata are exposed at `GET /api/health` and `GET /api/config`.
+Open `http://127.0.0.1:8000/` in your browser. Bootstrap metadata is exposed at `GET /api/config`, and `GET /api/health` reports snapshot readiness plus freshness telemetry (`snapshot_date`, `snapshot_age_days`, `freshness_status`: `"fresh" | "stale" | "unknown"` against `SNAPSHOT_MAX_AGE_DAYS`).
+
+When `ENABLE_SNAPSHOT_HOT_RELOAD=true`, the server watches `data/snapshot/CURRENT_SNAPSHOT` and swaps `app.state.pipeline` in place without downtime when a new snapshot is promoted. You can also trigger an immediate reload via `POST /api/admin/reload` with header `X-Admin-Token: <ADMIN_RELOAD_TOKEN>` when `ADMIN_RELOAD_TOKEN` is configured.
 
 ### 4. Run Automated Tests & Golden Q&A Benchmark
 ```bash
@@ -127,10 +136,21 @@ python -m tests.eval_golden_qa --live-llm
 
 ---
 
-## 4. Corpus Refresh & Snapshot Rollback Runbook
+## 4. Corpus Refresh, Eval Gate & Snapshot Rollback Runbook
 
-### Monthly Post-Factsheet Refresh
-Run the offline ingestion pipeline whenever HDFC Mutual Fund publishes its monthly factsheet or SEBI/HDFC issues an addendum:
+### Automated Eval-Gated Monthly Refresh (Recommended)
+Run the Phase 6 orchestrator whenever HDFC Mutual Fund publishes its monthly factsheet or SEBI/HDFC issues an addendum:
+```bash
+# Conditional check -> staged ingest -> Golden Eval Gate -> atomic promotion
+python -m ingest.orchestrate --verify-live-urls
+
+# Optional: scan allowlisted HDFC pages for newer PDF links, apply config updates, and notify running API
+python -m ingest.orchestrate --discover --apply-discovered --verify-live-urls --reload-url http://127.0.0.1:8000/api/admin/reload
+```
+The orchestrator compares upstream `ETag`, `Last-Modified`, and `SHA-256` digests against the active `corpus_manifest.json` (`skipped_unchanged` when nothing changed unless `--force` is passed). When sources change, it builds a staging snapshot via `build_staging_snapshot`, runs the Golden Q&A Eval Gate (`100%` compliance, `>= 98%` factual accuracy by default via `--min-accuracy`), aborts and cleans staging on gate failure, atomically swaps `data/snapshot/current/` + `CURRENT_SNAPSHOT` on pass, and appends a zero-PII run record to `data/snapshot/orchestration_history.jsonl`.
+
+### Direct Ingestion Pipeline
+To run Stages 1–5 directly without discovery or the Golden Eval Gate:
 ```bash
 python -m ingest.run_pipeline --verify-live-urls
 ```
@@ -141,7 +161,11 @@ If a newly published source document alters formatting or needs rollback to a pr
 ```bash
 python -m ingest.run_pipeline --rollback <snapshot_id>
 ```
-Then restart the FastAPI server so `app.main` reloads the restored `data/snapshot/current/`.
+With `ENABLE_SNAPSHOT_HOT_RELOAD=true`, the running FastAPI server picks up the updated `CURRENT_SNAPSHOT` pointer automatically (or trigger `POST /api/admin/reload` / restart `uvicorn` for immediate reload).
+
+### CI & Scheduled Refresh Workflows (`.github/workflows/`)
+- **[`.github/workflows/ci.yml`](.github/workflows/ci.yml):** Runs `pytest -v` and offline `python -m tests.eval_golden_qa` on pushes and pull requests to `main` / `master`.
+- **[`.github/workflows/monthly-corpus-refresh.yml`](.github/workflows/monthly-corpus-refresh.yml):** Runs on the `10th` of each month at `03:00 UTC` (plus manual `workflow_dispatch` with optional `discover` and `force` inputs) to execute `python -m ingest.orchestrate --verify-live-urls`, re-run `pytest -v`, and open a PR if `config/` or `data/snapshot/current/` updated.
 
 ---
 
