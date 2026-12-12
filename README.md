@@ -171,6 +171,9 @@ With `ENABLE_SNAPSHOT_HOT_RELOAD=true`, the running FastAPI server picks up the 
 - **[`.github/workflows/ci.yml`](.github/workflows/ci.yml):** Runs `pytest -v` and offline `python -m tests.eval_golden_qa` on pushes and pull requests to `main` / `master`.
 - **[`.github/workflows/monthly-corpus-refresh.yml`](.github/workflows/monthly-corpus-refresh.yml):** Runs on the `10th` of each month at `03:00 UTC` (plus manual `workflow_dispatch` with optional `discover` and `force` inputs) to execute `python -m ingest.orchestrate --verify-live-urls`, re-run `pytest -v`, and open a PR if `config/` or `data/snapshot/current/` updated.
 
+### Split Production Deployment (Railway Backend + Vercel Frontend)
+See **[`deployment-plan.md`](./deployment-plan.md)** for full instructions on deploying the FastAPI + ChromaDB container to **Railway** ([`Dockerfile`](./Dockerfile), [`railway.toml`](./railway.toml)) and the static UI to **Vercel** ([`vercel.json`](./vercel.json)).
+
 ---
 
 ## 5. Known Architectural Trade-Offs & Limitations

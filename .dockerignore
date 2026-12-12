@@ -1,0 +1,14 @@
+.git
+.github
+.venv
+venv
+__pycache__
+*.pyc
+.pytest_cache
+.env
+data/raw
+data/snapshot/[0-9]*
+tests
+*.zip
+*.log
+stitch_hdfc_mutual_fund_faq_assistant*

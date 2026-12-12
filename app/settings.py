@@ -117,6 +117,26 @@ class Settings(BaseSettings):
     snapshot_poll_interval_seconds: float = Field(default=30.0, ge=1.0, le=3600.0)
     admin_reload_token: SecretStr | None = None
 
+    # Split Deployment (Vercel Frontend -> Railway Backend)
+    cors_allow_origins: str = ""
+    cors_allow_origin_regex: str | None = None
+
+    @field_validator("cors_allow_origin_regex", mode="before")
+    @classmethod
+    def _empty_str_to_none(cls, value: Any) -> Any:
+        if isinstance(value, str) and not value.strip():
+            return None
+        return value.strip() if isinstance(value, str) else value
+
+    @property
+    def parsed_cors_allow_origins(self) -> list[str]:
+        origins: list[str] = []
+        for raw in self.cors_allow_origins.split(","):
+            cleaned = raw.strip().rstrip("/")
+            if cleaned and cleaned not in origins:
+                origins.append(cleaned)
+        return origins
+
     @field_validator(
         "groq_api_key",
         "gemini_api_key",

@@ -23,6 +23,7 @@ from typing import Any
 
 from fastapi import FastAPI, Header, HTTPException, Request, Response, status
 from fastapi.exceptions import RequestValidationError
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from starlette.exceptions import HTTPException as StarletteHTTPException
@@ -390,6 +391,18 @@ def create_app(
         version="1.0.0",
         lifespan=lifespan,
     )
+
+    cors_origins = resolved_settings.parsed_cors_allow_origins
+    cors_regex = resolved_settings.cors_allow_origin_regex
+    if cors_origins or cors_regex:
+        app.add_middleware(
+            CORSMiddleware,
+            allow_origins=cors_origins,
+            allow_origin_regex=cors_regex,
+            allow_credentials=False,
+            allow_methods=["GET", "POST", "OPTIONS"],
+            allow_headers=["Content-Type", "Accept", "X-Admin-Token"],
+        )
 
     if STATIC_DIR.is_dir():
         app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")

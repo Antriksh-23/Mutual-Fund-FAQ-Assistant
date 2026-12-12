@@ -42,6 +42,15 @@
 
   const MAX_QUERY_LEN = 1000;
 
+  function resolveApiBaseUrl() {
+    const raw = typeof window.__API_BASE_URL__ === "string" ? window.__API_BASE_URL__.trim() : "";
+    return raw.replace(/\/+$/, "");
+  }
+
+  function apiUrl(path) {
+    return resolveApiBaseUrl() + path;
+  }
+
   const disclaimerEl = document.getElementById("disclaimer-text");
   const corpusAsOfEl = document.getElementById("corpus-as-of");
   const welcomeEl = document.getElementById("welcome-message");
@@ -173,7 +182,7 @@
 
   async function hydrateConfig() {
     try {
-      const resp = await fetch("/api/config", {
+      const resp = await fetch(apiUrl("/api/config"), {
         method: "GET",
         headers: { Accept: "application/json" },
         cache: "no-store",
@@ -409,7 +418,7 @@
     setBusyState(true);
 
     try {
-      const resp = await fetch("/api/chat", {
+      const resp = await fetch(apiUrl("/api/chat"), {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
