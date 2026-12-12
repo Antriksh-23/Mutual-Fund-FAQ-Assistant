@@ -132,6 +132,10 @@ python -m tests.eval_golden_qa
 
 # Optional: run Golden Q&A evaluation against your configured live LLM in .env
 python -m tests.eval_golden_qa --live-llm
+
+# Full Live & Manual Verification suite (live URLs, Tier A & quarantine audit,
+# upstream change detection, live LLM Golden Q&A, live Uvicorn + zero-PII log check)
+python -m tests.verify_live_manual
 ```
 
 ---
