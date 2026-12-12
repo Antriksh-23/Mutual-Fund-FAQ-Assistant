@@ -29,6 +29,21 @@ def test_cors_settings_parsing_and_middleware_enforcement(tmp_path: Path) -> Non
     empty_regex = Settings(_env_file=None, cors_allow_origin_regex="   ")
     assert empty_regex.cors_allow_origin_regex is None
 
+    default_settings = Settings(_env_file=None, snapshot_dir=missing_snap, llm_provider="mock")
+    assert default_settings.cors_allow_origin_regex == r"https://.*\.vercel\.app"
+    default_app = create_app(settings=default_settings, llm_client=MockLLMClient())
+    with TestClient(default_app) as default_client:
+        default_preflight = default_client.options(
+            "/api/chat",
+            headers={
+                "Origin": "https://my-app.vercel.app",
+                "Access-Control-Request-Method": "POST",
+                "Access-Control-Request-Headers": "content-type",
+            },
+        )
+        assert default_preflight.status_code == 200
+        assert default_preflight.headers.get("access-control-allow-origin") == "https://my-app.vercel.app"
+
     app = create_app(settings=settings, llm_client=MockLLMClient())
     with TestClient(app) as client:
         preflight = client.options(

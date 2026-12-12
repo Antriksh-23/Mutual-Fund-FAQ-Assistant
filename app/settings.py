@@ -119,7 +119,7 @@ class Settings(BaseSettings):
 
     # Split Deployment (Vercel Frontend -> Railway Backend)
     cors_allow_origins: str = ""
-    cors_allow_origin_regex: str | None = None
+    cors_allow_origin_regex: str | None = r"https://.*\.vercel\.app"
 
     @field_validator("cors_allow_origin_regex", mode="before")
     @classmethod
