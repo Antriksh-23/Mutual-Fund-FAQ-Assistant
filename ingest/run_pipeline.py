@@ -338,7 +338,7 @@ def rollback_snapshot(
     return current_dir
 
 
-def run_pipeline(
+def build_staging_snapshot(
     *,
     config_dir: Path | None = None,
     raw_root_dir: Path | None = None,
@@ -348,8 +348,8 @@ def run_pipeline(
     verify_live_urls: bool = False,
     embed_fn: Callable[[list[str]], list[list[float]]] | None = None,
     settings: Settings | None = None,
-) -> tuple[Path, VerificationReport]:
-    """Execute Stages 1–5 end-to-end and atomically promote `data/snapshot/current/`."""
+) -> tuple[Path, str, str, VerificationReport]:
+    """Execute Stages 1–5 into a verified staging directory without promoting yet."""
     resolved_settings = settings if settings is not None else get_settings()
     configs: AppConfigs = load_all_configs(config_dir or resolved_settings.resolved_config_dir)
 
@@ -426,7 +426,7 @@ def run_pipeline(
         verify_live_urls=verify_live_urls,
     )
 
-    # Stage 5: Build hybrid index inside staging directory, verify files, and swap atomically
+    # Stage 5: Build hybrid index inside staging directory and verify files
     staging_dir = resolved_snapshot_root / f"_staging_{resolved_snapshot_id}"
     _remove_path(staging_dir)
     staging_dir.mkdir(parents=True, exist_ok=True)
@@ -459,9 +459,46 @@ def run_pipeline(
             chroma_collection_name=CHROMA_COLLECTION_NAME,
             expected_chunk_count=len(indexable_chunks),
         )
-        # Release any Chroma cache held during verification before directory rename on Windows
         _close_chroma_client(None)
+    except Exception:
+        _close_chroma_client(None)
+        _remove_path(staging_dir)
+        raise
 
+    return staging_dir, resolved_snapshot_id, snapshot_date, report
+
+
+def run_pipeline(
+    *,
+    config_dir: Path | None = None,
+    raw_root_dir: Path | None = None,
+    snapshot_root_dir: Path | None = None,
+    raw_manifest_path: Path | None = None,
+    snapshot_id: str | None = None,
+    verify_live_urls: bool = False,
+    embed_fn: Callable[[list[str]], list[list[float]]] | None = None,
+    settings: Settings | None = None,
+) -> tuple[Path, VerificationReport]:
+    """Execute Stages 1–5 end-to-end and atomically promote `data/snapshot/current/`."""
+    resolved_settings = settings if settings is not None else get_settings()
+    resolved_snapshot_root = (
+        snapshot_root_dir
+        if snapshot_root_dir is not None
+        else resolved_settings.resolved_snapshot_dir.parent
+    )
+
+    staging_dir, resolved_snapshot_id, _, report = build_staging_snapshot(
+        config_dir=config_dir,
+        raw_root_dir=raw_root_dir,
+        snapshot_root_dir=resolved_snapshot_root,
+        raw_manifest_path=raw_manifest_path,
+        snapshot_id=snapshot_id,
+        verify_live_urls=verify_live_urls,
+        embed_fn=embed_fn,
+        settings=resolved_settings,
+    )
+
+    try:
         current_dir = promote_snapshot_atomically(
             staging_dir=staging_dir,
             snapshot_root=resolved_snapshot_root,

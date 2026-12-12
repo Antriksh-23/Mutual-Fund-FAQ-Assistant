@@ -541,6 +541,37 @@ class HealthResponse(StrictSchemaModel):
     status: Literal["ok", "degraded"]
     snapshot_id: str | None = None
     schemes_loaded: int = Field(default=0, ge=0)
+    snapshot_date: ISODateStr | None = None
+    snapshot_age_days: int | None = Field(default=None, ge=0)
+    freshness_status: Literal["fresh", "stale", "unknown"] = "unknown"
+    detail: str | None = None
+
+
+class ReloadResponse(StrictSchemaModel):
+    reloaded: bool
+    snapshot_id: str | None = None
+    snapshot_date: ISODateStr | None = None
+    detail: str | None = None
+
+
+class OrchestrationRunRecord(StrictSchemaModel):
+    run_id: NonEmptyStr
+    started_at: NonEmptyStr
+    finished_at: NonEmptyStr
+    status: Literal[
+        "promoted",
+        "skipped_unchanged",
+        "failed_eval_gate",
+        "failed_ingestion",
+    ]
+    snapshot_id: str | None = None
+    snapshot_date: ISODateStr | None = None
+    changed_sources: int = Field(default=0, ge=0)
+    unchanged_sources: int = Field(default=0, ge=0)
+    discovered_updates: int = Field(default=0, ge=0)
+    golden_factual_accuracy_pct: float | None = Field(default=None, ge=0.0, le=100.0)
+    golden_compliance_rate_pct: float | None = Field(default=None, ge=0.0, le=100.0)
+    duration_seconds: float = Field(default=0.0, ge=0.0)
     detail: str | None = None
 
 

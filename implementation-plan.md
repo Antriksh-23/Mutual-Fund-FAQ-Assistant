@@ -7,7 +7,7 @@
 
 ## 1. Plan Overview & Phase Sequencing
 
-This plan breaks the architecture into **Phase 0** (project scaffolding and typed contracts) followed by **Phases 1–5**, which map 1:1 to the roadmap in [`architecture.md`](./architecture.md) (§13). Each phase has explicit inputs, file deliverables, engineering tasks, edge-case rules, and blocking exit criteria.
+This plan breaks the architecture into **Phase 0** (project scaffolding and typed contracts) followed by **Phases 1–5** (mapping 1:1 to [`architecture.md`](./architecture.md) §13) and **Phase 6** (end-to-end pipeline orchestration, quality-gated promotion, and zero-downtime reload). Each phase has explicit inputs, file deliverables, engineering tasks, edge-case rules, and blocking exit criteria.
 
 ```mermaid
 flowchart LR
@@ -16,6 +16,7 @@ flowchart LR
     P2 --> P3["Phase 3\n5-Gate Guardrails &\nRAG Core"]
     P3 --> P4["Phase 4\nFastAPI Server &\nMinimal Web UI"]
     P4 --> P5["Phase 5\nTest Suite, Golden Eval\n& README Deliverable"]
+    P5 --> P6["Phase 6\nPipeline Orchestration,\nEval Gate & Hot-Reload"]
 ```
 
 ### Summary Schedule & Milestones
@@ -28,6 +29,7 @@ flowchart LR
 | **Phase 3** | Gates 1–5 (`PII` -> `Router` -> `Retriever` -> `LLM` -> `Validator`) | `app/guardrails/*.py`, `app/rag/*.py` | Zero PII leakage, strict routing precedence, `<=3` sentences + 1 URL + footer |
 | **Phase 4** | Stateless REST endpoints & minimal static frontend | `app/main.py`, `app/static/*` | Interactive UI renders welcome, 3 chips, disclaimer, single citation & date |
 | **Phase 5** | Adversarial tests, 40–50 Golden Q&A benchmark, `README.md` | `tests/*.py`, `tests/eval_golden_qa.py`, `README.md` | 100% compliance invariants; >=98% factual accuracy; final sign-off |
+| **Phase 6** | Conditional refresh, eval-gated promotion, hot-reload & CI workflows | `ingest/discover.py`, `ingest/orchestrate.py`, `app/main.py`, `.github/workflows/*` | Unchanged runs short-circuit; bad staging fails eval gate; zero-downtime swap |
 
 ---
 
@@ -351,7 +353,45 @@ Build comprehensive automated compliance tests, run the 40–50 query Golden Q&A
 
 ---
 
-## 8. Key Engineering Risks & Mitigations
+## 8. Phase 6 — Pipeline Orchestration, Eval-Gated Promotion & Operational Automation
+
+### Objective
+Automate the full lifecycle around the verified offline ingestion pipeline (`ingest/`) and stateless online runtime (`app/`) so monthly HDFC factsheet/SID/KIM refreshes are discovered safely, rebuilt only when upstream official documents change, validated against the Golden Q&A compliance & accuracy benchmark *before* promotion, and hot-reloaded by the running FastAPI service with zero downtime and zero PII retention.
+
+### Prerequisites
+- Phases 0–5 complete (`ingest/run_pipeline.py`, `app/rag/pipeline.py`, `app/main.py`, and `tests/eval_golden_qa.py` operational).
+
+### Tasks & Deliverables
+
+1. **Allowlisted Source Discovery & Conditional Change Detection (`ingest/discover.py`)**:
+   - **Official Document Discovery:** Inspect strictly allowlisted `hdfcfund.com` pages (e.g., `sources.hdfc_schemes_directory_url` and configured scheme pages) using pre-request `assert_url_allowed` governance to detect newly published Monthly Factsheet, SID, or KIM PDF links, verify HTTP `200` + `%PDF-` payload headers, and surface candidate config updates without ever querying or citing denylisted domains.
+   - **Conditional Change Detection (`ETag` / `Last-Modified` / `SHA-256`):** Compare configured source URLs, HTTP cache headers (`ETag`, `Last-Modified`), and content `sha256` digests against the active `data/snapshot/current/corpus_manifest.json` (and any linked `fetch_manifest.json`). When all sources are unchanged and `--force` is not set, short-circuit with `skipped_unchanged` to avoid unnecessary Chroma/BM25 rebuilds.
+
+2. **Staged Quality-Gated Orchestrator & Run Telemetry (`ingest/run_pipeline.py`, `ingest/orchestrate.py`)**:
+   - Refactor `ingest/run_pipeline.py` to expose `build_staging_snapshot(...)` (running Stages 1–5 into `_staging_<snapshot_id>` through `verify_snapshot_artifacts`) separately from `promote_snapshot_atomically(...)`.
+   - Implement `ingest/orchestrate.py` (`python -m ingest.orchestrate`) chaining:
+     `discovery (optional) -> conditional change detection -> build_staging_snapshot -> Golden Q&A Eval Gate (100% compliance, >= 98% factual accuracy) -> atomic promotion -> optional API reload notification`.
+   - On Eval Gate failure, remove `_staging_<snapshot_id>`, preserve `data/snapshot/current/` intact, and return a non-zero exit code.
+   - Persist zero-PII `OrchestrationRunRecord` JSON lines to `data/snapshot/orchestration_history.jsonl` capturing `run_id`, timestamps, `status`, `snapshot_id`, changed/unchanged counts, eval metrics, and duration.
+
+3. **Zero-Downtime Snapshot Hot-Reload & Freshness Health (`app/main.py`, `app/schemas.py`, `app/settings.py`)**:
+   - Extend `HealthResponse` with `snapshot_date`, `snapshot_age_days`, and `freshness_status` (`"fresh" | "stale" | "unknown"`) evaluated against `SNAPSHOT_MAX_AGE_DAYS` (default `40` days).
+   - Add snapshot-pointer watching (`CURRENT_SNAPSHOT`) inside FastAPI `lifespan` (controlled by `ENABLE_SNAPSHOT_HOT_RELOAD` and `SNAPSHOT_POLL_INTERVAL_SECONDS`) plus an optional token-protected `POST /api/admin/reload` endpoint (`X-Admin-Token` matching `ADMIN_RELOAD_TOKEN`) that builds a new `MutualFundFAQPipeline`, atomically swaps `app.state.pipeline`, and closes the superseded Chroma client cleanly.
+
+4. **CI/CD & Scheduled Monthly Refresh Workflows (`.github/workflows/`)**:
+   - **`.github/workflows/ci.yml`:** Run `pytest -v` and offline `python -m tests.eval_golden_qa` on pushes and pull requests.
+   - **`.github/workflows/monthly-corpus-refresh.yml`:** Scheduled monthly post-factsheet cron (`10th` of each month) + `workflow_dispatch` executing `python -m ingest.orchestrate --verify-live-urls`, re-running `pytest`, and opening a reviewable PR when `data/snapshot/current/` updates.
+
+### Verification & Exit Criteria
+- `ingest/orchestrate.py` unit/integration tests verify:
+  - Unchanged upstream manifests trigger `skipped_unchanged` without rebuilding indices.
+  - A failing Golden Eval Gate aborts promotion, cleans staging, and leaves `data/snapshot/current/` untouched.
+  - Passing staging builds promote atomically and append a zero-PII record to `orchestration_history.jsonl`.
+- `app/main.py` tests verify `GET /api/health` freshness fields (`fresh` vs `stale`), automatic hot-reload when `CURRENT_SNAPSHOT` changes, and `POST /api/admin/reload` token enforcement.
+
+---
+
+## 9. Key Engineering Risks & Mitigations
 
 | Risk | Affected Phase | Concrete Mitigation |
 | :--- | :--- | :--- |

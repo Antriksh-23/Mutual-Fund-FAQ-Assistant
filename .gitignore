@@ -32,9 +32,11 @@ data/raw/*
 data/snapshot/[0-9]*/
 data/snapshot/_staging*/
 data/snapshot/CURRENT_SNAPSHOT
+data/snapshot/orchestration_history.jsonl
 
 # Local Logs & OS / Editor Artifacts
 *.log
+*.zip
 .DS_Store
 Thumbs.db
 .vscode/

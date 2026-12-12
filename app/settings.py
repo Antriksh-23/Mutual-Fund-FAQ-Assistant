@@ -27,9 +27,11 @@ from app.schemas import (
     HealthResponse,
     ISODateStr,
     OfficialUrl,
+    OrchestrationRunRecord,
     PIICategory,
     PlanScope,
     QueryRoute,
+    ReloadResponse,
     SchemeAttribute,
     SchemeAttributeKey,
     SchemeAttributes,
@@ -109,7 +111,19 @@ class Settings(BaseSettings):
     retrieval_bm25_guard_upper_sim: float = Field(default=0.76, ge=0.0, le=1.0)
     rrf_k: int = Field(default=60, ge=1)
 
-    @field_validator("groq_api_key", "gemini_api_key", "openai_api_key", mode="before")
+    # Phase 6 — Pipeline Orchestration, Freshness & Hot-Reload
+    snapshot_max_age_days: int = Field(default=40, ge=1, le=365)
+    enable_snapshot_hot_reload: bool = True
+    snapshot_poll_interval_seconds: float = Field(default=30.0, ge=1.0, le=3600.0)
+    admin_reload_token: SecretStr | None = None
+
+    @field_validator(
+        "groq_api_key",
+        "gemini_api_key",
+        "openai_api_key",
+        "admin_reload_token",
+        mode="before",
+    )
     @classmethod
     def _empty_secret_to_none(cls, value: Any) -> Any:
         if isinstance(value, str) and not value.strip():
@@ -204,10 +218,12 @@ __all__ = [
     "HealthResponse",
     "ISODateStr",
     "OfficialUrl",
+    "OrchestrationRunRecord",
     "PIICategory",
     "PROJECT_ROOT",
     "PlanScope",
     "QueryRoute",
+    "ReloadResponse",
     "SchemeAttribute",
     "SchemeAttributeKey",
     "SchemeAttributes",
